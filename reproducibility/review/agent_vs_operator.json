@@ -1,0 +1,343 @@
+{
+ "all": {
+  "n": 290,
+  "human_A": 171,
+  "human_R": 119,
+  "both_A": 132,
+  "both_R": 117,
+  "human_A_claude_R": 39,
+  "human_R_claude_A": 2,
+  "accuracy": 0.8586206896551725,
+  "kappa": 0.7210360846511191,
+  "reject_recall": 0.9831932773109243,
+  "reject_precision": 0.75
+ },
+ "arm": {
+  "n": 161,
+  "human_A": 115,
+  "human_R": 46,
+  "both_A": 80,
+  "both_R": 45,
+  "human_A_claude_R": 35,
+  "human_R_claude_A": 1,
+  "accuracy": 0.7763975155279503,
+  "kappa": 0.5516014234875446,
+  "reject_recall": 0.9782608695652174,
+  "reject_precision": 0.5625
+ },
+ "platform_sep": {
+  "n": 41,
+  "human_A": 41,
+  "human_R": 0,
+  "both_A": 38,
+  "both_R": 0,
+  "human_A_claude_R": 3,
+  "human_R_claude_A": 0,
+  "accuracy": 0.926829268292683,
+  "kappa": 0.0,
+  "reject_recall": NaN,
+  "reject_precision": 0.0
+ },
+ "platform_lowthr": {
+  "n": 88,
+  "human_A": 15,
+  "human_R": 73,
+  "both_A": 14,
+  "both_R": 72,
+  "human_A_claude_R": 1,
+  "human_R_claude_A": 1,
+  "accuracy": 0.9772727272727273,
+  "kappa": 0.9196347031963471,
+  "reject_recall": 0.9863013698630136,
+  "reject_precision": 0.9863013698630136
+ },
+ "disagreements": [
+  {
+   "id": "F001",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "one box spans both arms and the space between them"
+  },
+  {
+   "id": "F021",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "besides two correct boxes, a large box covers the overhead rail and the right arm together"
+  },
+  {
+   "id": "F035",
+   "set": "platform_sep",
+   "human": "approved",
+   "claude": "R",
+   "reason": "box on the forklift"
+  },
+  {
+   "id": "F039",
+   "set": "platform_sep",
+   "human": "approved",
+   "claude": "R",
+   "reason": "box on the forklift"
+  },
+  {
+   "id": "F041",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "a second box covers the middle arm and much of the space to its left, overlapping the first arm"
+  },
+  {
+   "id": "F046",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "besides two correct boxes, a large box spans the middle arm, the rail and the cylinder"
+  },
+  {
+   "id": "F050",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "the right arm has two nested boxes, the outer one including the rail above it"
+  },
+  {
+   "id": "F060",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "a large box covers the middle arm, the cylinder and the space up to the table"
+  },
+  {
+   "id": "F068",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "a large box covers the right arm, the rail and the cylinder"
+  },
+  {
+   "id": "F091",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "box only on a fragment at the image edge; the arm base on the left has no box"
+  },
+  {
+   "id": "F094",
+   "set": "platform_lowthr",
+   "human": "approved",
+   "claude": "R",
+   "reason": "the platform is boxed, but a second tiny box sits on a distant yellow object that is probably not the platform (uncertain)"
+  },
+  {
+   "id": "F098",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "besides two correct boxes, a large box spans the middle arm, the cylinder and the space up to the table"
+  },
+  {
+   "id": "F099",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "one arm boxed, but a second arm right of the monitor has no box"
+  },
+  {
+   "id": "F108",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "besides two correct boxes, a large box spans the middle arm, the cylinder and the space up to the table"
+  },
+  {
+   "id": "F110",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "besides two correct boxes, a large box spans the middle arm, the cylinder and the space up to the table"
+  },
+  {
+   "id": "F115",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "besides two arm boxes, a large box covers both arms and the space between them"
+  },
+  {
+   "id": "F121",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "box only on the gripper at the image edge; the arm base on the left has no box"
+  },
+  {
+   "id": "F133",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "box only on a fragment at the image edge; the arm base on the left has no box"
+  },
+  {
+   "id": "F146",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "the middle arm is boxed, but the large arm on the right has no box"
+  },
+  {
+   "id": "F147",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "box on a fragment at the top-left edge that is not clearly an arm; the arm base on the left has no box"
+  },
+  {
+   "id": "F155",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "the right arm has two nested boxes"
+  },
+  {
+   "id": "F161",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "the right arm has two nested boxes"
+  },
+  {
+   "id": "F165",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "besides two correct boxes, a large box spans the middle arm, the cylinder and the space up to the table"
+  },
+  {
+   "id": "F170",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "besides two correct boxes, a large box spans the middle arm, the cylinder and the space up to the table"
+  },
+  {
+   "id": "F171",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "box on a fragment at the top-left edge that is not clearly an arm; the arm base on the left has no box"
+  },
+  {
+   "id": "F174",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "box on a small fragment at the top-left edge that is not clearly an arm"
+  },
+  {
+   "id": "F176",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "the left box includes the overhead rail far above the arm"
+  },
+  {
+   "id": "F195",
+   "set": "arm",
+   "human": "rejected",
+   "claude": "A",
+   "reason": "both arms boxed"
+  },
+  {
+   "id": "F196",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "box on a fragment at the top-left edge that is not clearly an arm"
+  },
+  {
+   "id": "F208",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "besides two correct boxes, a large box spans the right arm, the rail and the cylinder"
+  },
+  {
+   "id": "F211",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "besides two correct boxes, a large box spans both arms, the rail and the cylinder"
+  },
+  {
+   "id": "F220",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "box on a small fragment at the left edge that is not clearly an arm"
+  },
+  {
+   "id": "F227",
+   "set": "platform_sep",
+   "human": "approved",
+   "claude": "R",
+   "reason": "box on the forklift"
+  },
+  {
+   "id": "F239",
+   "set": "platform_lowthr",
+   "human": "rejected",
+   "claude": "A",
+   "reason": "box on the platform at the image edge"
+  },
+  {
+   "id": "F251",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "one arm boxed, but the arm at the right edge has no box"
+  },
+  {
+   "id": "F264",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "one arm boxed, but a second arm right of the monitor has no box"
+  },
+  {
+   "id": "F266",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "one arm boxed, but a second arm right of the monitor has no box"
+  },
+  {
+   "id": "F282",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "the right arm has two nested boxes"
+  },
+  {
+   "id": "F284",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "besides two correct boxes, a large box spans the middle arm, the cylinder and the space up to the table"
+  },
+  {
+   "id": "F286",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "besides two correct boxes, a large box spans the middle arm, the rail and the cylinder"
+  },
+  {
+   "id": "F287",
+   "set": "arm",
+   "human": "approved",
+   "claude": "R",
+   "reason": "one arm boxed, but a second arm right of the monitor has no box"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+[
+ {
+  "seed": 0,
+  "weights": "~/repro_check_20261215/runs/repro_g_s0/weights/last.pt",
+  "loco": {
+   "small_load_carrier": 0.3909326456189159,
+   "forklift": 0.2127934832529565,
+   "pallet": 0.6345638489823867,
+   "stillage": 0.45776574597684583,
+   "pallet_truck": 0.25790435281452423
+  },
+  "iw_hub": {
+   "lab_video_30": 0.9869380519132993,
+   "roboflow_50": 0.33750564891833323
+  }
+ },
+ {
+  "seed": 1,
+  "weights": "~/repro_check_20261215/runs/repro_g_s1/weights/last.pt",
+  "loco": {
+   "small_load_carrier": 0.38381701367596505,
+   "forklift": 0.21827643967170185,
+   "pallet": 0.6359102638350153,
+   "stillage": 0.4637741808174154,
+   "pallet_truck": 0.2788741660094171
+  },
+  "iw_hub": {
+   "lab_video_30": 0.9844383606759847,
+   "roboflow_50": 0.23088290389201382
+  }
+ },
+ {
+  "seed": 2,
+  "weights": "~/repro_check_20261215/runs/repro_g_s2/weights/last.pt",
+  "loco": {
+   "small_load_carrier": 0.38444793745280864,
+   "forklift": 0.22921116661467916,
+   "pallet": 0.6361878422261286,
+   "stillage": 0.46297419526627936,
+   "pallet_truck": 0.27245275624519877
+  },
+  "iw_hub": {
+   "lab_video_30": 0.9915318167212257,
+   "roboflow_50": 0.24007880464548373
+  }
+ }
+]

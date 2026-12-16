@@ -1,0 +1,804 @@
+{
+ "design": "Controlled review ablation. DESIGN FIXED BEFORE ANY RESULT (2026-11-24):\n arms: reviewed = 86 frames drawn from the 107 human-approved trainable arm frames;\n       unreviewed = 86 drawn from all 140 SAM3-passed trainable ones. One draw per seed (0..4).\n Everything else is the fixed real-round batch (teacher = original LOCO model).\n Primary: arm AP50, 95% paired-bootstrap CI per seed. Secondary: arm false positives on LOCO val @0.5.\n Benefit only if significant in the same direction in >=4 of 5 seeds. All results are reported.",
+ "fp": {
+  "ablation_review_human_s0": {
+   "images": 2277,
+   "fp_images": 4,
+   "fp_boxes": 5
+  },
+  "ablation_review_human_s1": {
+   "images": 2277,
+   "fp_images": 9,
+   "fp_boxes": 9
+  },
+  "ablation_review_human_s2": {
+   "images": 2277,
+   "fp_images": 4,
+   "fp_boxes": 4
+  },
+  "ablation_review_sam3_s0": {
+   "images": 2277,
+   "fp_images": 23,
+   "fp_boxes": 24
+  },
+  "ablation_review_sam3_s1": {
+   "images": 2277,
+   "fp_images": 13,
+   "fp_boxes": 13
+  },
+  "ablation_review_sam3_s2": {
+   "images": 2277,
+   "fp_images": 23,
+   "fp_boxes": 23
+  }
+ },
+ "runs": [
+  {
+   "k": "reviewed_s0",
+   "arm": "reviewed",
+   "seed": 0,
+   "manifest": {
+    "sel": 86,
+    "rejected_in_sel": 0,
+    "iw": 72,
+    "copy_paste": {
+     "iw_hub": 219,
+     "robotic_arm": 504
+    },
+    "train": 3803
+   },
+   "scores": {
+    "small_load_carrier": 0.40160863114803014,
+    "forklift": 0.19577837213131802,
+    "pallet": 0.6414741610222888,
+    "stillage": 0.47112443390980774,
+    "pallet_truck": 0.2596834443610728,
+    "iw_hub": 0.5742847409580034,
+    "robotic_arm": 0.5355640287408326
+   },
+   "ci_vs_loco": {
+    "small_load_carrier": [
+     0.011140010589819485,
+     0.02390192227731321
+    ],
+    "forklift": [
+     -0.09976736241580493,
+     -0.017562826968035544
+    ],
+    "pallet": [
+     0.0062067576978839835,
+     0.011355967873689343
+    ],
+    "stillage": [
+     -0.03781036968916674,
+     -0.013736919585170239
+    ],
+    "pallet_truck": [
+     -0.03673314281752828,
+     -0.00045002868992277087
+    ]
+   },
+   "fp": {
+    "images": 2277,
+    "fp_images": 11,
+    "fp_boxes": 11
+   }
+  },
+  {
+   "k": "unreviewed_s0",
+   "arm": "unreviewed",
+   "seed": 0,
+   "manifest": {
+    "sel": 86,
+    "rejected_in_sel": 24,
+    "iw": 72,
+    "copy_paste": {
+     "iw_hub": 234,
+     "robotic_arm": 474
+    },
+    "train": 3771
+   },
+   "scores": {
+    "small_load_carrier": 0.39938966442876295,
+    "forklift": 0.19919972103416692,
+    "pallet": 0.6415684534886517,
+    "stillage": 0.46994811297746736,
+    "pallet_truck": 0.24441233824301822,
+    "iw_hub": 0.5782089722669549,
+    "robotic_arm": 0.5227474566512178
+   },
+   "ci_vs_loco": {
+    "small_load_carrier": [
+     0.008369789035911502,
+     0.021882935894746124
+    ],
+    "forklift": [
+     -0.10062802829900677,
+     -0.01332241848947881
+    ],
+    "pallet": [
+     0.006346097995737326,
+     0.011292291680026042
+    ],
+    "stillage": [
+     -0.03795075585296063,
+     -0.014040321015923831
+    ],
+    "pallet_truck": [
+     -0.04925394327351503,
+     -0.01568404697519722
+    ]
+   },
+   "fp": {
+    "images": 2277,
+    "fp_images": 12,
+    "fp_boxes": 13
+   }
+  },
+  {
+   "k": "reviewed_s1",
+   "arm": "reviewed",
+   "seed": 1,
+   "manifest": {
+    "sel": 86,
+    "rejected_in_sel": 0,
+    "iw": 72,
+    "copy_paste": {
+     "iw_hub": 222,
+     "robotic_arm": 495
+    },
+    "train": 3796
+   },
+   "scores": {
+    "small_load_carrier": 0.40584805795977685,
+    "forklift": 0.2166859085939477,
+    "pallet": 0.6403423431026336,
+    "stillage": 0.4800597059117882,
+    "pallet_truck": 0.2570445615047671,
+    "iw_hub": 0.5586498299103911,
+    "robotic_arm": 0.4961351318599856
+   },
+   "ci_vs_loco": {
+    "small_load_carrier": [
+     0.015002720056679136,
+     0.027729064413831758
+    ],
+    "forklift": [
+     -0.089668877306809,
+     -0.003302475705512709
+    ],
+    "pallet": [
+     0.005072820201229999,
+     0.010176496364081357
+    ],
+    "stillage": [
+     -0.02726758631462423,
+     -0.004689331915771521
+    ],
+    "pallet_truck": [
+     -0.03705699845876458,
+     -0.005249596341151096
+    ]
+   },
+   "fp": {
+    "images": 2277,
+    "fp_images": 10,
+    "fp_boxes": 10
+   }
+  },
+  {
+   "k": "unreviewed_s1",
+   "arm": "unreviewed",
+   "seed": 1,
+   "manifest": {
+    "sel": 86,
+    "rejected_in_sel": 18,
+    "iw": 72,
+    "copy_paste": {
+     "iw_hub": 234,
+     "robotic_arm": 462
+    },
+    "train": 3766
+   },
+   "scores": {
+    "small_load_carrier": 0.40392806055579256,
+    "forklift": 0.19020527212824068,
+    "pallet": 0.640320107785102,
+    "stillage": 0.48116458732967704,
+    "pallet_truck": 0.260770779178577,
+    "iw_hub": 0.596269334763504,
+    "robotic_arm": 0.43450284842761916
+   },
+   "ci_vs_loco": {
+    "small_load_carrier": [
+     0.013300901849534964,
+     0.025864530083431723
+    ],
+    "forklift": [
+     -0.10574320334933468,
+     -0.021871173771982593
+    ],
+    "pallet": [
+     0.005073105156642915,
+     0.010095346900350834
+    ],
+    "stillage": [
+     -0.025177265843153843,
+     -0.005537369187181053
+    ],
+    "pallet_truck": [
+     -0.034049115434501266,
+     -0.000779098164432219
+    ]
+   },
+   "fp": {
+    "images": 2277,
+    "fp_images": 7,
+    "fp_boxes": 7
+   }
+  },
+  {
+   "k": "reviewed_s2",
+   "arm": "reviewed",
+   "seed": 2,
+   "manifest": {
+    "sel": 86,
+    "rejected_in_sel": 0,
+    "iw": 72,
+    "copy_paste": {
+     "iw_hub": 222,
+     "robotic_arm": 483
+    },
+    "train": 3781
+   },
+   "scores": {
+    "small_load_carrier": 0.4039863343320993,
+    "forklift": 0.2330984699310428,
+    "pallet": 0.6400981690024309,
+    "stillage": 0.4814135138287952,
+    "pallet_truck": 0.2523153584329531,
+    "iw_hub": 0.5473697008335391,
+    "robotic_arm": 0.5653498097974587
+   },
+   "ci_vs_loco": {
+    "small_load_carrier": [
+     0.013317814484182431,
+     0.02652169265065518
+    ],
+    "forklift": [
+     -0.07066397416325534,
+     0.010941789427729996
+    ],
+    "pallet": [
+     0.004893226534821604,
+     0.009827730978865228
+    ],
+    "stillage": [
+     -0.025847601181127552,
+     -0.004039480855569142
+    ],
+    "pallet_truck": [
+     -0.04220974251780682,
+     -0.008962511029638189
+    ]
+   },
+   "fp": {
+    "images": 2277,
+    "fp_images": 13,
+    "fp_boxes": 15
+   }
+  },
+  {
+   "k": "unreviewed_s2",
+   "arm": "unreviewed",
+   "seed": 2,
+   "manifest": {
+    "sel": 86,
+    "rejected_in_sel": 23,
+    "iw": 72,
+    "copy_paste": {
+     "iw_hub": 237,
+     "robotic_arm": 486
+    },
+    "train": 3784
+   },
+   "scores": {
+    "small_load_carrier": 0.4031328673763312,
+    "forklift": 0.22191722970469002,
+    "pallet": 0.6404998471636507,
+    "stillage": 0.47136470471704034,
+    "pallet_truck": 0.26091675638650286,
+    "iw_hub": 0.568135661127077,
+    "robotic_arm": 0.5255438811127239
+   },
+   "ci_vs_loco": {
+    "small_load_carrier": [
+     0.012431069444786502,
+     0.025091496072668043
+    ],
+    "forklift": [
+     -0.08214086866497698,
+     0.01454245542083077
+    ],
+    "pallet": [
+     0.005177907092547313,
+     0.010225092595230908
+    ],
+    "stillage": [
+     -0.036509152616320976,
+     -0.013478898970613737
+    ],
+    "pallet_truck": [
+     -0.032364999478457106,
+     -0.001820731635382645
+    ]
+   },
+   "fp": {
+    "images": 2277,
+    "fp_images": 14,
+    "fp_boxes": 14
+   }
+  },
+  {
+   "k": "reviewed_s3",
+   "arm": "reviewed",
+   "seed": 3,
+   "manifest": {
+    "sel": 86,
+    "rejected_in_sel": 0,
+    "iw": 72,
+    "copy_paste": {
+     "iw_hub": 222,
+     "robotic_arm": 504
+    },
+    "train": 3804
+   },
+   "scores": {
+    "small_load_carrier": 0.40036562839366513,
+    "forklift": 0.2674800873172188,
+    "pallet": 0.6395119762812786,
+    "stillage": 0.47959168269150315,
+    "pallet_truck": 0.27889492083856177,
+    "iw_hub": 0.5675742192892057,
+    "robotic_arm": 0.5921978687543973
+   },
+   "ci_vs_loco": {
+    "small_load_carrier": [
+     0.010008802887189323,
+     0.022444684771795852
+    ],
+    "forklift": [
+     -0.03644314835948467,
+     0.062148929722120286
+    ],
+    "pallet": [
+     0.004232598453485898,
+     0.009315510257180252
+    ],
+    "stillage": [
+     -0.028766416515266766,
+     -0.00577623834204706
+    ],
+    "pallet_truck": [
+     -0.016753849699752292,
+     0.017940165539472093
+    ]
+   },
+   "fp": {
+    "images": 2277,
+    "fp_images": 2,
+    "fp_boxes": 2
+   }
+  },
+  {
+   "k": "unreviewed_s3",
+   "arm": "unreviewed",
+   "seed": 3,
+   "manifest": {
+    "sel": 86,
+    "rejected_in_sel": 19,
+    "iw": 72,
+    "copy_paste": {
+     "iw_hub": 225,
+     "robotic_arm": 483
+    },
+    "train": 3773
+   },
+   "scores": {
+    "small_load_carrier": 0.4005391155648307,
+    "forklift": 0.19136691412524437,
+    "pallet": 0.6405560565675016,
+    "stillage": 0.46490583876790165,
+    "pallet_truck": 0.27179866611190007,
+    "iw_hub": 0.5768236088378814,
+    "robotic_arm": 0.5282252835668053
+   },
+   "ci_vs_loco": {
+    "small_load_carrier": [
+     0.00926219614623117,
+     0.022367101971713887
+    ],
+    "forklift": [
+     -0.10554616537416106,
+     -0.014378128566338565
+    ],
+    "pallet": [
+     0.005233380109305993,
+     0.010240904806912145
+    ],
+    "stillage": [
+     -0.04329615165658258,
+     -0.019765594259884584
+    ],
+    "pallet_truck": [
+     -0.023213372865858877,
+     0.009802687795643729
+    ]
+   },
+   "fp": {
+    "images": 2277,
+    "fp_images": 10,
+    "fp_boxes": 11
+   }
+  },
+  {
+   "k": "reviewed_s4",
+   "arm": "reviewed",
+   "seed": 4,
+   "manifest": {
+    "sel": 86,
+    "rejected_in_sel": 0,
+    "iw": 72,
+    "copy_paste": {
+     "iw_hub": 222,
+     "robotic_arm": 495
+    },
+    "train": 3792
+   },
+   "scores": {
+    "small_load_carrier": 0.4039945670932522,
+    "forklift": 0.251700605028392,
+    "pallet": 0.6408148583564335,
+    "stillage": 0.4684931316233989,
+    "pallet_truck": 0.2569027022875577,
+    "iw_hub": 0.5492613703758844,
+    "robotic_arm": 0.5376205442452948
+   },
+   "ci_vs_loco": {
+    "small_load_carrier": [
+     0.013196264316581526,
+     0.026365155863412953
+    ],
+    "forklift": [
+     -0.051196682877630746,
+     0.03255604270459606
+    ],
+    "pallet": [
+     0.005546472502966535,
+     0.010620830318947085
+    ],
+    "stillage": [
+     -0.04096285129379984,
+     -0.01631142336217087
+    ],
+    "pallet_truck": [
+     -0.03935906663072819,
+     -0.0044941578253797285
+    ]
+   },
+   "fp": {
+    "images": 2277,
+    "fp_images": 12,
+    "fp_boxes": 12
+   }
+  },
+  {
+   "k": "unreviewed_s4",
+   "arm": "unreviewed",
+   "seed": 4,
+   "manifest": {
+    "sel": 86,
+    "rejected_in_sel": 26,
+    "iw": 72,
+    "copy_paste": {
+     "iw_hub": 234,
+     "robotic_arm": 456
+    },
+    "train": 3757
+   },
+   "scores": {
+    "small_load_carrier": 0.4040493628258817,
+    "forklift": 0.23907407447896917,
+    "pallet": 0.6403084967177288,
+    "stillage": 0.4754910937419666,
+    "pallet_truck": 0.2730137658866793,
+    "iw_hub": 0.6174862494149879,
+    "robotic_arm": 0.5265867108053698
+   },
+   "ci_vs_loco": {
+    "small_load_carrier": [
+     0.012987326982711322,
+     0.026737460014056347
+    ],
+    "forklift": [
+     -0.06020718139257478,
+     0.020509452671068313
+    ],
+    "pallet": [
+     0.004956811492024308,
+     0.01033137578693391
+    ],
+    "stillage": [
+     -0.033999831897174614,
+     -0.008676291774855939
+    ],
+    "pallet_truck": [
+     -0.021204584089746275,
+     0.011923442912352788
+    ]
+   },
+   "fp": {
+    "images": 2277,
+    "fp_images": 8,
+    "fp_boxes": 8
+   }
+  }
+ ],
+ "cmp": [
+  {
+   "seed": 0,
+   "reviewed": {
+    "small_load_carrier": 0.40160863114803014,
+    "forklift": 0.19577837213131802,
+    "pallet": 0.6414741610222888,
+    "stillage": 0.47112443390980774,
+    "pallet_truck": 0.2596834443610728,
+    "iw_hub": 0.5742847409580034,
+    "robotic_arm": 0.5355640287408326
+   },
+   "unreviewed": {
+    "small_load_carrier": 0.39938966442876295,
+    "forklift": 0.19919972103416692,
+    "pallet": 0.6415684534886517,
+    "stillage": 0.46994811297746736,
+    "pallet_truck": 0.24441233824301822,
+    "iw_hub": 0.5782089722669549,
+    "robotic_arm": 0.5227474566512178
+   },
+   "ci_reviewed_minus_unreviewed": {
+    "small_load_carrier": [
+     -0.0013308896222724797,
+     0.006601504181675171
+    ],
+    "forklift": [
+     -0.03639287903955307,
+     0.03296285975572851
+    ],
+    "pallet": [
+     -0.002381947913629539,
+     0.0013363070600098364
+    ],
+    "stillage": [
+     -0.00856594874647332,
+     0.008381094090151794
+    ],
+    "pallet_truck": [
+     0.0010059013170581057,
+     0.02823555546717886
+    ],
+    "iw_hub": [
+     -0.060565363794467135,
+     0.0547350215280269
+    ],
+    "robotic_arm": [
+     -0.0411229098386527,
+     0.06966614632843048
+    ]
+   }
+  },
+  {
+   "seed": 1,
+   "reviewed": {
+    "small_load_carrier": 0.40584805795977685,
+    "forklift": 0.2166859085939477,
+    "pallet": 0.6403423431026336,
+    "stillage": 0.4800597059117882,
+    "pallet_truck": 0.2570445615047671,
+    "iw_hub": 0.5586498299103911,
+    "robotic_arm": 0.4961351318599856
+   },
+   "unreviewed": {
+    "small_load_carrier": 0.40392806055579256,
+    "forklift": 0.19020527212824068,
+    "pallet": 0.640320107785102,
+    "stillage": 0.48116458732967704,
+    "pallet_truck": 0.260770779178577,
+    "iw_hub": 0.596269334763504,
+    "robotic_arm": 0.43450284842761916
+   },
+   "ci_reviewed_minus_unreviewed": {
+    "small_load_carrier": [
+     -0.0023400505616577886,
+     0.006313600307172557
+    ],
+    "forklift": [
+     -0.011902404637169961,
+     0.05219023045921012
+    ],
+    "pallet": [
+     -0.0012287261022595473,
+     0.0026117878125751057
+    ],
+    "stillage": [
+     -0.008309730220554647,
+     0.007312175121333089
+    ],
+    "pallet_truck": [
+     -0.015403508807301708,
+     0.00805528383916711
+    ],
+    "iw_hub": [
+     -0.07830415437223161,
+     0.0038425850548566122
+    ],
+    "robotic_arm": [
+     0.004279708749252467,
+     0.12000429390246076
+    ]
+   }
+  },
+  {
+   "seed": 2,
+   "reviewed": {
+    "small_load_carrier": 0.4039863343320993,
+    "forklift": 0.2330984699310428,
+    "pallet": 0.6400981690024309,
+    "stillage": 0.4814135138287952,
+    "pallet_truck": 0.2523153584329531,
+    "iw_hub": 0.5473697008335391,
+    "robotic_arm": 0.5653498097974587
+   },
+   "unreviewed": {
+    "small_load_carrier": 0.4031328673763312,
+    "forklift": 0.22191722970469002,
+    "pallet": 0.6404998471636507,
+    "stillage": 0.47136470471704034,
+    "pallet_truck": 0.26091675638650286,
+    "iw_hub": 0.568135661127077,
+    "robotic_arm": 0.5255438811127239
+   },
+   "ci_reviewed_minus_unreviewed": {
+    "small_load_carrier": [
+     -0.0033294863585462313,
+     0.0051919949497471795
+    ],
+    "forklift": [
+     -0.03008162773617551,
+     0.03877186981373334
+    ],
+    "pallet": [
+     -0.0018919576057236371,
+     0.0020943621818614723
+    ],
+    "stillage": [
+     0.0014335193539792644,
+     0.018116571904531153
+    ],
+    "pallet_truck": [
+     -0.022150741271388507,
+     0.004154866091604094
+    ],
+    "iw_hub": [
+     -0.047815274199356925,
+     0.0019757838548889917
+    ],
+    "robotic_arm": [
+     -0.013253796434319553,
+     0.09455632028938588
+    ]
+   }
+  },
+  {
+   "seed": 3,
+   "reviewed": {
+    "small_load_carrier": 0.40036562839366513,
+    "forklift": 0.2674800873172188,
+    "pallet": 0.6395119762812786,
+    "stillage": 0.47959168269150315,
+    "pallet_truck": 0.27889492083856177,
+    "iw_hub": 0.5675742192892057,
+    "robotic_arm": 0.5921978687543973
+   },
+   "unreviewed": {
+    "small_load_carrier": 0.4005391155648307,
+    "forklift": 0.19136691412524437,
+    "pallet": 0.6405560565675016,
+    "stillage": 0.46490583876790165,
+    "pallet_truck": 0.27179866611190007,
+    "iw_hub": 0.5768236088378814,
+    "robotic_arm": 0.5282252835668053
+   },
+   "ci_reviewed_minus_unreviewed": {
+    "small_load_carrier": [
+     -0.0034770031441932756,
+     0.0037840089572094182
+    ],
+    "forklift": [
+     0.037251123814531814,
+     0.11245550669112736
+    ],
+    "pallet": [
+     -0.0028638054604855213,
+     0.0006768528092461506
+    ],
+    "stillage": [
+     0.004823940653269454,
+     0.02218012948078768
+    ],
+    "pallet_truck": [
+     -0.006553964773049765,
+     0.020108201283200053
+    ],
+    "iw_hub": [
+     -0.05322696579382729,
+     0.02588630087904908
+    ],
+    "robotic_arm": [
+     0.020036265334288646,
+     0.11070437854088935
+    ]
+   }
+  },
+  {
+   "seed": 4,
+   "reviewed": {
+    "small_load_carrier": 0.4039945670932522,
+    "forklift": 0.251700605028392,
+    "pallet": 0.6408148583564335,
+    "stillage": 0.4684931316233989,
+    "pallet_truck": 0.2569027022875577,
+    "iw_hub": 0.5492613703758844,
+    "robotic_arm": 0.5376205442452948
+   },
+   "unreviewed": {
+    "small_load_carrier": 0.4040493628258817,
+    "forklift": 0.23907407447896917,
+    "pallet": 0.6403084967177288,
+    "stillage": 0.4754910937419666,
+    "pallet_truck": 0.2730137658866793,
+    "iw_hub": 0.6174862494149879,
+    "robotic_arm": 0.5265867108053698
+   },
+   "ci_reviewed_minus_unreviewed": {
+    "small_load_carrier": [
+     -0.004233556357429785,
+     0.004140225278122371
+    ],
+    "forklift": [
+     -0.03027289145912626,
+     0.05413826436870712
+    ],
+    "pallet": [
+     -0.0009150376553673898,
+     0.0027105467392756293
+    ],
+    "stillage": [
+     -0.018151523051612148,
+     0.0032561432533977116
+    ],
+    "pallet_truck": [
+     -0.030958770505052944,
+     -0.0026430887414484647
+    ],
+    "iw_hub": [
+     -0.1235894746972169,
+     -0.020893005112664464
+    ],
+    "robotic_arm": [
+     -0.030712108559275,
+     0.05449318844556776
+    ]
+   }
+  }
+ ]
+}

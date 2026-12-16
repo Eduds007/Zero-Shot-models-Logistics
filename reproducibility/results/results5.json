@@ -1,0 +1,874 @@
+{
+ "design": "DESIGN FIXED 2026-11-26 BEFORE RESULTS. D4: learning over several rounds (offline, COCO classes as new classes).\nRound r (1..6) adds COCO class r of the fixed class order (saturation_test plan). Data of round r = classes 1..r\n(about 240 train images each) + stratified LOCO replay (10 per image, train split only), as in saturation_test, but\nthe LOCO validation split is removed from the training-time val and last.pt after 30 epochs is used (no checkpoint selection).\nVariant RESTART: every round starts from the base detector (pipeline rule). Variant CONTINUE: round r starts from the\nround r-1 model of the same seed (same data). Seeds 0-2. Measured per round: AP50 of the 5 LOCO classes and of every\nCOCO class added so far; gate of the LOCO classes against the base detector (tolerance 0.01). All rounds reported.",
+ "runs": [
+  {
+   "k": "d4_restart_r1_s0",
+   "variant": "restart",
+   "round": 1,
+   "seed": 0,
+   "start": "~/Desktop/Zero-Shot-models-Logistics/runs/detect/yolo_runs/loco_full_v3/weights/best.pt",
+   "loco": {
+    "small_load_carrier": 0.37590716255457823,
+    "forklift": 0.15905691416064546,
+    "pallet": 0.6449291632001047,
+    "stillage": 0.475754356271113,
+    "pallet_truck": 0.23721031193389264
+   },
+   "coco": {
+    "sports ball": 0.16900807681282895
+   },
+   "gate_loco": false,
+   "failures": [
+    "forklift: candidate AP_50=0.159 vs production 0.262, 95% CI of the difference [-0.144, -0.055] entirely below -0.01 (demonstrably regresses this class)",
+    "stillage: candidate AP_50=0.476 vs production 0.496, 95% CI of the difference [-0.031, -0.011] entirely below -0.01 (demonstrably regresses this class)",
+    "pallet_truck: candidate AP_50=0.237 vs production 0.278, 95% CI of the difference [-0.056, -0.026] entirely below -0.01 (demonstrably regresses this class)"
+   ]
+  },
+  {
+   "k": "d4_restart_r2_s0",
+   "variant": "restart",
+   "round": 2,
+   "seed": 0,
+   "start": "~/Desktop/Zero-Shot-models-Logistics/runs/detect/yolo_runs/loco_full_v3/weights/best.pt",
+   "loco": {
+    "small_load_carrier": 0.3714604397822269,
+    "forklift": 0.1690461341826376,
+    "pallet": 0.6454201984528293,
+    "stillage": 0.46457899011925147,
+    "pallet_truck": 0.23345610889360804
+   },
+   "coco": {
+    "sports ball": 0.13485121853520354,
+    "fork": 0.006401105668762174
+   },
+   "gate_loco": false,
+   "failures": [
+    "forklift: candidate AP_50=0.169 vs production 0.262, 95% CI of the difference [-0.132, -0.042] entirely below -0.01 (demonstrably regresses this class)",
+    "stillage: candidate AP_50=0.465 vs production 0.496, 95% CI of the difference [-0.044, -0.021] entirely below -0.01 (demonstrably regresses this class)",
+    "pallet_truck: candidate AP_50=0.233 vs production 0.278, 95% CI of the difference [-0.060, -0.029] entirely below -0.01 (demonstrably regresses this class)"
+   ]
+  },
+  {
+   "k": "d4_continue_r2_s0",
+   "variant": "continue",
+   "round": 2,
+   "seed": 0,
+   "start": "~/claude_review_ctrl/runs/d4_restart_r1_s0/weights/last.pt",
+   "loco": {
+    "small_load_carrier": 0.3687320612790446,
+    "forklift": 0.16282191426375536,
+    "pallet": 0.6458452682136439,
+    "stillage": 0.4702581969580613,
+    "pallet_truck": 0.22659684596448024
+   },
+   "coco": {
+    "sports ball": 0.18672687649565753,
+    "fork": 0.008981901223786575
+   },
+   "gate_loco": false,
+   "failures": [
+    "small_load_carrier: candidate AP_50=0.369 vs production 0.385, 95% CI of the difference [-0.021, -0.010] entirely below -0.01 (demonstrably regresses this class)",
+    "forklift: candidate AP_50=0.163 vs production 0.262, 95% CI of the difference [-0.135, -0.048] entirely below -0.01 (demonstrably regresses this class)",
+    "stillage: candidate AP_50=0.470 vs production 0.496, 95% CI of the difference [-0.037, -0.015] entirely below -0.01 (demonstrably regresses this class)",
+    "pallet_truck: candidate AP_50=0.227 vs production 0.278, 95% CI of the difference [-0.068, -0.035] entirely below -0.01 (demonstrably regresses this class)"
+   ]
+  },
+  {
+   "k": "d4_restart_r3_s0",
+   "variant": "restart",
+   "round": 3,
+   "seed": 0,
+   "start": "~/Desktop/Zero-Shot-models-Logistics/runs/detect/yolo_runs/loco_full_v3/weights/best.pt",
+   "loco": {
+    "small_load_carrier": 0.3725552615259949,
+    "forklift": 0.14653409689910793,
+    "pallet": 0.6448888933722287,
+    "stillage": 0.46718717462078546,
+    "pallet_truck": 0.23633069650935182
+   },
+   "coco": {
+    "sports ball": 0.17438079804663814,
+    "fork": 0.00711989019461671,
+    "tennis racket": 0.03491813545072656
+   },
+   "gate_loco": false,
+   "failures": [
+    "forklift: candidate AP_50=0.147 vs production 0.262, 95% CI of the difference [-0.154, -0.066] entirely below -0.01 (demonstrably regresses this class)",
+    "stillage: candidate AP_50=0.467 vs production 0.496, 95% CI of the difference [-0.041, -0.018] entirely below -0.01 (demonstrably regresses this class)",
+    "pallet_truck: candidate AP_50=0.236 vs production 0.278, 95% CI of the difference [-0.059, -0.026] entirely below -0.01 (demonstrably regresses this class)"
+   ]
+  },
+  {
+   "k": "d4_continue_r3_s0",
+   "variant": "continue",
+   "round": 3,
+   "seed": 0,
+   "start": "~/claude_review_ctrl/runs/d4_continue_r2_s0/weights/last.pt",
+   "loco": {
+    "small_load_carrier": 0.3660716676776995,
+    "forklift": 0.17766683134010594,
+    "pallet": 0.6454036766477801,
+    "stillage": 0.46143605278481475,
+    "pallet_truck": 0.21517697255051443
+   },
+   "coco": {
+    "sports ball": 0.2235824536135638,
+    "fork": 0.015329425943701876,
+    "tennis racket": 0.04213846652861063
+   },
+   "gate_loco": false,
+   "failures": [
+    "small_load_carrier: candidate AP_50=0.366 vs production 0.385, 95% CI of the difference [-0.025, -0.013] entirely below -0.01 (demonstrably regresses this class)",
+    "forklift: candidate AP_50=0.178 vs production 0.262, 95% CI of the difference [-0.123, -0.036] entirely below -0.01 (demonstrably regresses this class)",
+    "stillage: candidate AP_50=0.461 vs production 0.496, 95% CI of the difference [-0.046, -0.024] entirely below -0.01 (demonstrably regresses this class)",
+    "pallet_truck: candidate AP_50=0.215 vs production 0.278, 95% CI of the difference [-0.081, -0.045] entirely below -0.01 (demonstrably regresses this class)"
+   ]
+  },
+  {
+   "k": "d4_restart_r4_s0",
+   "variant": "restart",
+   "round": 4,
+   "seed": 0,
+   "start": "~/Desktop/Zero-Shot-models-Logistics/runs/detect/yolo_runs/loco_full_v3/weights/best.pt",
+   "loco": {
+    "small_load_carrier": 0.37235609584150964,
+    "forklift": 0.13611339972762965,
+    "pallet": 0.6452151967683094,
+    "stillage": 0.46163320453388035,
+    "pallet_truck": 0.2184276143670011
+   },
+   "coco": {
+    "sports ball": 0.17281687778090732,
+    "fork": 0.015770005004393486,
+    "tennis racket": 0.045443868397346696,
+    "parking meter": 0.19575523267099437
+   },
+   "gate_loco": false,
+   "failures": [
+    "forklift: candidate AP_50=0.136 vs production 0.262, 95% CI of the difference [-0.170, -0.081] entirely below -0.01 (demonstrably regresses this class)",
+    "stillage: candidate AP_50=0.462 vs production 0.496, 95% CI of the difference [-0.046, -0.022] entirely below -0.01 (demonstrably regresses this class)",
+    "pallet_truck: candidate AP_50=0.218 vs production 0.278, 95% CI of the difference [-0.076, -0.044] entirely below -0.01 (demonstrably regresses this class)"
+   ]
+  },
+  {
+   "k": "d4_continue_r4_s0",
+   "variant": "continue",
+   "round": 4,
+   "seed": 0,
+   "start": "~/claude_review_ctrl/runs/d4_continue_r3_s0/weights/last.pt",
+   "loco": {
+    "small_load_carrier": 0.36587477921782136,
+    "forklift": 0.1409402698934735,
+    "pallet": 0.64584584245996,
+    "stillage": 0.4624161212677248,
+    "pallet_truck": 0.194564141237955
+   },
+   "coco": {
+    "sports ball": 0.2331538530722895,
+    "fork": 0.019192357091343003,
+    "tennis racket": 0.06075213114259038,
+    "parking meter": 0.1489830850818298
+   },
+   "gate_loco": false,
+   "failures": [
+    "small_load_carrier: candidate AP_50=0.366 vs production 0.385, 95% CI of the difference [-0.025, -0.013] entirely below -0.01 (demonstrably regresses this class)",
+    "forklift: candidate AP_50=0.141 vs production 0.262, 95% CI of the difference [-0.158, -0.073] entirely below -0.01 (demonstrably regresses this class)",
+    "stillage: candidate AP_50=0.462 vs production 0.496, 95% CI of the difference [-0.046, -0.022] entirely below -0.01 (demonstrably regresses this class)",
+    "pallet_truck: candidate AP_50=0.195 vs production 0.278, 95% CI of the difference [-0.104, -0.064] entirely below -0.01 (demonstrably regresses this class)"
+   ]
+  },
+  {
+   "k": "d4_restart_r5_s0",
+   "variant": "restart",
+   "round": 5,
+   "seed": 0,
+   "start": "~/Desktop/Zero-Shot-models-Logistics/runs/detect/yolo_runs/loco_full_v3/weights/best.pt",
+   "loco": {
+    "small_load_carrier": 0.36933920956755995,
+    "forklift": 0.1580204786625619,
+    "pallet": 0.6437070024461626,
+    "stillage": 0.46223023883347375,
+    "pallet_truck": 0.2179603600523056
+   },
+   "coco": {
+    "sports ball": 0.17181010851997558,
+    "fork": 0.018520291099778863,
+    "tennis racket": 0.04040548318794186,
+    "parking meter": 0.18452795085204884,
+    "carrot": 0.041287696636805524
+   },
+   "gate_loco": false,
+   "failures": [
+    "forklift: candidate AP_50=0.158 vs production 0.262, 95% CI of the difference [-0.145, -0.054] entirely below -0.01 (demonstrably regresses this class)",
+    "stillage: candidate AP_50=0.462 vs production 0.496, 95% CI of the difference [-0.045, -0.023] entirely below -0.01 (demonstrably regresses this class)",
+    "pallet_truck: candidate AP_50=0.218 vs production 0.278, 95% CI of the difference [-0.076, -0.044] entirely below -0.01 (demonstrably regresses this class)"
+   ]
+  },
+  {
+   "k": "d4_continue_r5_s0",
+   "variant": "continue",
+   "round": 5,
+   "seed": 0,
+   "start": "~/claude_review_ctrl/runs/d4_continue_r4_s0/weights/last.pt",
+   "loco": {
+    "small_load_carrier": 0.3633480498941209,
+    "forklift": 0.14446258700722694,
+    "pallet": 0.6434424013132297,
+    "stillage": 0.4527366246978191,
+    "pallet_truck": 0.20163166986242667
+   },
+   "coco": {
+    "sports ball": 0.24650106911210246,
+    "fork": 0.020294484861068388,
+    "tennis racket": 0.06196774319878858,
+    "parking meter": 0.1950622749617799,
+    "carrot": 0.053025532771033806
+   },
+   "gate_loco": false,
+   "failures": [
+    "small_load_carrier: candidate AP_50=0.363 vs production 0.385, 95% CI of the difference [-0.027, -0.016] entirely below -0.01 (demonstrably regresses this class)",
+    "forklift: candidate AP_50=0.144 vs production 0.262, 95% CI of the difference [-0.154, -0.071] entirely below -0.01 (demonstrably regresses this class)",
+    "stillage: candidate AP_50=0.453 vs production 0.496, 95% CI of the difference [-0.056, -0.031] entirely below -0.01 (demonstrably regresses this class)",
+    "pallet_truck: candidate AP_50=0.202 vs production 0.278, 95% CI of the difference [-0.097, -0.056] entirely below -0.01 (demonstrably regresses this class)"
+   ]
+  },
+  {
+   "k": "d4_restart_r6_s0",
+   "variant": "restart",
+   "round": 6,
+   "seed": 0,
+   "start": "~/Desktop/Zero-Shot-models-Logistics/runs/detect/yolo_runs/loco_full_v3/weights/best.pt",
+   "loco": {
+    "small_load_carrier": 0.36671283683695083,
+    "forklift": 0.13427820680798436,
+    "pallet": 0.6434175113135712,
+    "stillage": 0.4564255536492457,
+    "pallet_truck": 0.22833347942139956
+   },
+   "coco": {
+    "sports ball": 0.16814392629705663,
+    "fork": 0.005087620472553429,
+    "tennis racket": 0.04070219374389937,
+    "parking meter": 0.17307461243761899,
+    "carrot": 0.0463524305366912,
+    "microwave": 0.28791132359889887
+   },
+   "gate_loco": false,
+   "failures": [
+    "small_load_carrier: candidate AP_50=0.367 vs production 0.385, 95% CI of the difference [-0.023, -0.011] entirely below -0.01 (demonstrably regresses this class)",
+    "forklift: candidate AP_50=0.134 vs production 0.262, 95% CI of the difference [-0.169, -0.080] entirely below -0.01 (demonstrably regresses this class)",
+    "stillage: candidate AP_50=0.456 vs production 0.496, 95% CI of the difference [-0.052, -0.028] entirely below -0.01 (demonstrably regresses this class)",
+    "pallet_truck: candidate AP_50=0.228 vs production 0.278, 95% CI of the difference [-0.065, -0.034] entirely below -0.01 (demonstrably regresses this class)"
+   ]
+  },
+  {
+   "k": "d4_continue_r6_s0",
+   "variant": "continue",
+   "round": 6,
+   "seed": 0,
+   "start": "~/claude_review_ctrl/runs/d4_continue_r5_s0/weights/last.pt",
+   "loco": {
+    "small_load_carrier": 0.36256953461615116,
+    "forklift": 0.15167475477080916,
+    "pallet": 0.6429114579947494,
+    "stillage": 0.44426938345552835,
+    "pallet_truck": 0.21010419329631072
+   },
+   "coco": {
+    "sports ball": 0.269295599122403,
+    "fork": 0.008393542498398588,
+    "tennis racket": 0.08457361700800975,
+    "parking meter": 0.18562699415193404,
+    "carrot": 0.04827510083282157,
+    "microwave": 0.25296145333169445
+   },
+   "gate_loco": false,
+   "failures": [
+    "small_load_carrier: candidate AP_50=0.363 vs production 0.385, 95% CI of the difference [-0.028, -0.016] entirely below -0.01 (demonstrably regresses this class)",
+    "forklift: candidate AP_50=0.152 vs production 0.262, 95% CI of the difference [-0.152, -0.061] entirely below -0.01 (demonstrably regresses this class)",
+    "stillage: candidate AP_50=0.444 vs production 0.496, 95% CI of the difference [-0.065, -0.039] entirely below -0.01 (demonstrably regresses this class)",
+    "pallet_truck: candidate AP_50=0.210 vs production 0.278, 95% CI of the difference [-0.086, -0.049] entirely below -0.01 (demonstrably regresses this class)"
+   ]
+  },
+  {
+   "k": "d4_restart_r1_s1",
+   "variant": "restart",
+   "round": 1,
+   "seed": 1,
+   "start": "~/Desktop/Zero-Shot-models-Logistics/runs/detect/yolo_runs/loco_full_v3/weights/best.pt",
+   "loco": {
+    "small_load_carrier": 0.36838581722797126,
+    "forklift": 0.16917109793276913,
+    "pallet": 0.646274166268768,
+    "stillage": 0.46606764625323355,
+    "pallet_truck": 0.23985958049375655
+   },
+   "coco": {
+    "sports ball": 0.16175834237066847
+   },
+   "gate_loco": false,
+   "failures": [
+    "forklift: candidate AP_50=0.169 vs production 0.262, 95% CI of the difference [-0.132, -0.043] entirely below -0.01 (demonstrably regresses this class)",
+    "stillage: candidate AP_50=0.466 vs production 0.496, 95% CI of the difference [-0.043, -0.019] entirely below -0.01 (demonstrably regresses this class)",
+    "pallet_truck: candidate AP_50=0.240 vs production 0.278, 95% CI of the difference [-0.053, -0.022] entirely below -0.01 (demonstrably regresses this class)"
+   ]
+  },
+  {
+   "k": "d4_restart_r2_s1",
+   "variant": "restart",
+   "round": 2,
+   "seed": 1,
+   "start": "~/Desktop/Zero-Shot-models-Logistics/runs/detect/yolo_runs/loco_full_v3/weights/best.pt",
+   "loco": {
+    "small_load_carrier": 0.3715702501762234,
+    "forklift": 0.15694253807638345,
+    "pallet": 0.6471300342078189,
+    "stillage": 0.4737221070931641,
+    "pallet_truck": 0.23008329195119795
+   },
+   "coco": {
+    "sports ball": 0.13956905206431514,
+    "fork": 0.007996350375603195
+   },
+   "gate_loco": false,
+   "failures": [
+    "forklift: candidate AP_50=0.157 vs production 0.262, 95% CI of the difference [-0.145, -0.055] entirely below -0.01 (demonstrably regresses this class)",
+    "stillage: candidate AP_50=0.474 vs production 0.496, 95% CI of the difference [-0.034, -0.012] entirely below -0.01 (demonstrably regresses this class)",
+    "pallet_truck: candidate AP_50=0.230 vs production 0.278, 95% CI of the difference [-0.063, -0.032] entirely below -0.01 (demonstrably regresses this class)"
+   ]
+  },
+  {
+   "k": "d4_continue_r2_s1",
+   "variant": "continue",
+   "round": 2,
+   "seed": 1,
+   "start": "~/claude_review_ctrl/runs/d4_restart_r1_s1/weights/last.pt",
+   "loco": {
+    "small_load_carrier": 0.3682953772973489,
+    "forklift": 0.15094413617892824,
+    "pallet": 0.6475284743462002,
+    "stillage": 0.4732372167643611,
+    "pallet_truck": 0.23052300943714965
+   },
+   "coco": {
+    "sports ball": 0.17448224859335246,
+    "fork": 0.01141453599777635
+   },
+   "gate_loco": false,
+   "failures": [
+    "small_load_carrier: candidate AP_50=0.368 vs production 0.385, 95% CI of the difference [-0.022, -0.011] entirely below -0.01 (demonstrably regresses this class)",
+    "forklift: candidate AP_50=0.151 vs production 0.262, 95% CI of the difference [-0.151, -0.064] entirely below -0.01 (demonstrably regresses this class)",
+    "stillage: candidate AP_50=0.473 vs production 0.496, 95% CI of the difference [-0.033, -0.012] entirely below -0.01 (demonstrably regresses this class)",
+    "pallet_truck: candidate AP_50=0.231 vs production 0.278, 95% CI of the difference [-0.066, -0.031] entirely below -0.01 (demonstrably regresses this class)"
+   ]
+  },
+  {
+   "k": "d4_restart_r3_s1",
+   "variant": "restart",
+   "round": 3,
+   "seed": 1,
+   "start": "~/Desktop/Zero-Shot-models-Logistics/runs/detect/yolo_runs/loco_full_v3/weights/best.pt",
+   "loco": {
+    "small_load_carrier": 0.3759073826283912,
+    "forklift": 0.18018485055708455,
+    "pallet": 0.6452841797888594,
+    "stillage": 0.4635442209009021,
+    "pallet_truck": 0.23539763863536842
+   },
+   "coco": {
+    "sports ball": 0.15710766863758452,
+    "fork": 0.01159648836050932,
+    "tennis racket": 0.03619556650348868
+   },
+   "gate_loco": false,
+   "failures": [
+    "forklift: candidate AP_50=0.180 vs production 0.262, 95% CI of the difference [-0.123, -0.034] entirely below -0.01 (demonstrably regresses this class)",
+    "stillage: candidate AP_50=0.464 vs production 0.496, 95% CI of the difference [-0.044, -0.021] entirely below -0.01 (demonstrably regresses this class)",
+    "pallet_truck: candidate AP_50=0.235 vs production 0.278, 95% CI of the difference [-0.058, -0.027] entirely below -0.01 (demonstrably regresses this class)"
+   ]
+  },
+  {
+   "k": "d4_continue_r3_s1",
+   "variant": "continue",
+   "round": 3,
+   "seed": 1,
+   "start": "~/claude_review_ctrl/runs/d4_continue_r2_s1/weights/last.pt",
+   "loco": {
+    "small_load_carrier": 0.36921790645945324,
+    "forklift": 0.18212040688763464,
+    "pallet": 0.6460510383418134,
+    "stillage": 0.46186966494714693,
+    "pallet_truck": 0.23281069835863527
+   },
+   "coco": {
+    "sports ball": 0.20683302398618353,
+    "fork": 0.020422643935619548,
+    "tennis racket": 0.033932199338081066
+   },
+   "gate_loco": false,
+   "failures": [
+    "forklift: candidate AP_50=0.182 vs production 0.262, 95% CI of the difference [-0.115, -0.034] entirely below -0.01 (demonstrably regresses this class)",
+    "stillage: candidate AP_50=0.462 vs production 0.496, 95% CI of the difference [-0.045, -0.023] entirely below -0.01 (demonstrably regresses this class)",
+    "pallet_truck: candidate AP_50=0.233 vs production 0.278, 95% CI of the difference [-0.064, -0.029] entirely below -0.01 (demonstrably regresses this class)"
+   ]
+  },
+  {
+   "k": "d4_restart_r4_s1",
+   "variant": "restart",
+   "round": 4,
+   "seed": 1,
+   "start": "~/Desktop/Zero-Shot-models-Logistics/runs/detect/yolo_runs/loco_full_v3/weights/best.pt",
+   "loco": {
+    "small_load_carrier": 0.37508384137047635,
+    "forklift": 0.15160860431175108,
+    "pallet": 0.6444706694652231,
+    "stillage": 0.464812844700653,
+    "pallet_truck": 0.2231418525169048
+   },
+   "coco": {
+    "sports ball": 0.17235113937873878,
+    "fork": 0.008468134442605949,
+    "tennis racket": 0.038473776200572685,
+    "parking meter": 0.18567494969271342
+   },
+   "gate_loco": false,
+   "failures": [
+    "forklift: candidate AP_50=0.152 vs production 0.262, 95% CI of the difference [-0.143, -0.064] entirely below -0.01 (demonstrably regresses this class)",
+    "stillage: candidate AP_50=0.465 vs production 0.496, 95% CI of the difference [-0.043, -0.020] entirely below -0.01 (demonstrably regresses this class)",
+    "pallet_truck: candidate AP_50=0.223 vs production 0.278, 95% CI of the difference [-0.071, -0.037] entirely below -0.01 (demonstrably regresses this class)"
+   ]
+  },
+  {
+   "k": "d4_continue_r4_s1",
+   "variant": "continue",
+   "round": 4,
+   "seed": 1,
+   "start": "~/claude_review_ctrl/runs/d4_continue_r3_s1/weights/last.pt",
+   "loco": {
+    "small_load_carrier": 0.36776621589617287,
+    "forklift": 0.17105290621200686,
+    "pallet": 0.6432348455763598,
+    "stillage": 0.4585038133553585,
+    "pallet_truck": 0.20447098685728424
+   },
+   "coco": {
+    "sports ball": 0.22636968494984444,
+    "fork": 0.007603469993465332,
+    "tennis racket": 0.04308601953102434,
+    "parking meter": 0.13002019818008892
+   },
+   "gate_loco": false,
+   "failures": [
+    "small_load_carrier: candidate AP_50=0.368 vs production 0.385, 95% CI of the difference [-0.022, -0.010] entirely below -0.01 (demonstrably regresses this class)",
+    "forklift: candidate AP_50=0.171 vs production 0.262, 95% CI of the difference [-0.125, -0.047] entirely below -0.01 (demonstrably regresses this class)",
+    "stillage: candidate AP_50=0.459 vs production 0.496, 95% CI of the difference [-0.050, -0.025] entirely below -0.01 (demonstrably regresses this class)",
+    "pallet_truck: candidate AP_50=0.204 vs production 0.278, 95% CI of the difference [-0.093, -0.055] entirely below -0.01 (demonstrably regresses this class)"
+   ]
+  },
+  {
+   "k": "d4_restart_r5_s1",
+   "variant": "restart",
+   "round": 5,
+   "seed": 1,
+   "start": "~/Desktop/Zero-Shot-models-Logistics/runs/detect/yolo_runs/loco_full_v3/weights/best.pt",
+   "loco": {
+    "small_load_carrier": 0.369159564731426,
+    "forklift": 0.15692281830605792,
+    "pallet": 0.6442408443872318,
+    "stillage": 0.45912251152559164,
+    "pallet_truck": 0.23415703970701401
+   },
+   "coco": {
+    "sports ball": 0.16484510741548447,
+    "fork": 0.018180223755057696,
+    "tennis racket": 0.043883000608792334,
+    "parking meter": 0.17098387426685063,
+    "carrot": 0.04540706140599096
+   },
+   "gate_loco": false,
+   "failures": [
+    "small_load_carrier: candidate AP_50=0.369 vs production 0.385, 95% CI of the difference [-0.021, -0.010] entirely below -0.01 (demonstrably regresses this class)",
+    "forklift: candidate AP_50=0.157 vs production 0.262, 95% CI of the difference [-0.146, -0.059] entirely below -0.01 (demonstrably regresses this class)",
+    "stillage: candidate AP_50=0.459 vs production 0.496, 95% CI of the difference [-0.048, -0.026] entirely below -0.01 (demonstrably regresses this class)",
+    "pallet_truck: candidate AP_50=0.234 vs production 0.278, 95% CI of the difference [-0.059, -0.027] entirely below -0.01 (demonstrably regresses this class)"
+   ]
+  },
+  {
+   "k": "d4_continue_r5_s1",
+   "variant": "continue",
+   "round": 5,
+   "seed": 1,
+   "start": "~/claude_review_ctrl/runs/d4_continue_r4_s1/weights/last.pt",
+   "loco": {
+    "small_load_carrier": 0.36724582353990665,
+    "forklift": 0.16226771341633403,
+    "pallet": 0.6438423711407686,
+    "stillage": 0.44947682232452113,
+    "pallet_truck": 0.20051306475394143
+   },
+   "coco": {
+    "sports ball": 0.24409520414032376,
+    "fork": 0.018162916825229594,
+    "tennis racket": 0.06505333106867074,
+    "parking meter": 0.15658456299486084,
+    "carrot": 0.04902983467075784
+   },
+   "gate_loco": false,
+   "failures": [
+    "small_load_carrier: candidate AP_50=0.367 vs production 0.385, 95% CI of the difference [-0.023, -0.011] entirely below -0.01 (demonstrably regresses this class)",
+    "forklift: candidate AP_50=0.162 vs production 0.262, 95% CI of the difference [-0.136, -0.057] entirely below -0.01 (demonstrably regresses this class)",
+    "stillage: candidate AP_50=0.449 vs production 0.496, 95% CI of the difference [-0.060, -0.033] entirely below -0.01 (demonstrably regresses this class)",
+    "pallet_truck: candidate AP_50=0.201 vs production 0.278, 95% CI of the difference [-0.098, -0.060] entirely below -0.01 (demonstrably regresses this class)"
+   ]
+  },
+  {
+   "k": "d4_restart_r6_s1",
+   "variant": "restart",
+   "round": 6,
+   "seed": 1,
+   "start": "~/Desktop/Zero-Shot-models-Logistics/runs/detect/yolo_runs/loco_full_v3/weights/best.pt",
+   "loco": {
+    "small_load_carrier": 0.36778992556049117,
+    "forklift": 0.14850777144856522,
+    "pallet": 0.643977136965518,
+    "stillage": 0.46159282444402366,
+    "pallet_truck": 0.23140192053253955
+   },
+   "coco": {
+    "sports ball": 0.16680738760341418,
+    "fork": 0.008147978932147835,
+    "tennis racket": 0.045621700609144084,
+    "parking meter": 0.1645357005167781,
+    "carrot": 0.03769061359128936,
+    "microwave": 0.2901824232825512
+   },
+   "gate_loco": false,
+   "failures": [
+    "small_load_carrier: candidate AP_50=0.368 vs production 0.385, 95% CI of the difference [-0.022, -0.011] entirely below -0.01 (demonstrably regresses this class)",
+    "forklift: candidate AP_50=0.149 vs production 0.262, 95% CI of the difference [-0.153, -0.067] entirely below -0.01 (demonstrably regresses this class)",
+    "stillage: candidate AP_50=0.462 vs production 0.496, 95% CI of the difference [-0.047, -0.022] entirely below -0.01 (demonstrably regresses this class)",
+    "pallet_truck: candidate AP_50=0.231 vs production 0.278, 95% CI of the difference [-0.064, -0.031] entirely below -0.01 (demonstrably regresses this class)"
+   ]
+  },
+  {
+   "k": "d4_continue_r6_s1",
+   "variant": "continue",
+   "round": 6,
+   "seed": 1,
+   "start": "~/claude_review_ctrl/runs/d4_continue_r5_s1/weights/last.pt",
+   "loco": {
+    "small_load_carrier": 0.3605947492441184,
+    "forklift": 0.1446914985732357,
+    "pallet": 0.6441449478251209,
+    "stillage": 0.453537975268001,
+    "pallet_truck": 0.21166002606555206
+   },
+   "coco": {
+    "sports ball": 0.2552279155314895,
+    "fork": 0.008645316700803405,
+    "tennis racket": 0.06508622322976625,
+    "parking meter": 0.16816080852966017,
+    "carrot": 0.04345288784687669,
+    "microwave": 0.2388862787172938
+   },
+   "gate_loco": false,
+   "failures": [
+    "small_load_carrier: candidate AP_50=0.361 vs production 0.385, 95% CI of the difference [-0.030, -0.018] entirely below -0.01 (demonstrably regresses this class)",
+    "forklift: candidate AP_50=0.145 vs production 0.262, 95% CI of the difference [-0.156, -0.068] entirely below -0.01 (demonstrably regresses this class)",
+    "stillage: candidate AP_50=0.454 vs production 0.496, 95% CI of the difference [-0.056, -0.029] entirely below -0.01 (demonstrably regresses this class)",
+    "pallet_truck: candidate AP_50=0.212 vs production 0.278, 95% CI of the difference [-0.085, -0.049] entirely below -0.01 (demonstrably regresses this class)"
+   ]
+  },
+  {
+   "k": "d4_restart_r1_s2",
+   "variant": "restart",
+   "round": 1,
+   "seed": 2,
+   "start": "~/Desktop/Zero-Shot-models-Logistics/runs/detect/yolo_runs/loco_full_v3/weights/best.pt",
+   "loco": {
+    "small_load_carrier": 0.371892401571964,
+    "forklift": 0.14744038358877473,
+    "pallet": 0.6457518878855552,
+    "stillage": 0.4760176426171677,
+    "pallet_truck": 0.236515640149508
+   },
+   "coco": {
+    "sports ball": 0.17263638314709973
+   },
+   "gate_loco": false,
+   "failures": [
+    "forklift: candidate AP_50=0.147 vs production 0.262, 95% CI of the difference [-0.153, -0.064] entirely below -0.01 (demonstrably regresses this class)",
+    "stillage: candidate AP_50=0.476 vs production 0.496, 95% CI of the difference [-0.030, -0.011] entirely below -0.01 (demonstrably regresses this class)",
+    "pallet_truck: candidate AP_50=0.237 vs production 0.278, 95% CI of the difference [-0.055, -0.026] entirely below -0.01 (demonstrably regresses this class)"
+   ]
+  },
+  {
+   "k": "d4_restart_r2_s2",
+   "variant": "restart",
+   "round": 2,
+   "seed": 2,
+   "start": "~/Desktop/Zero-Shot-models-Logistics/runs/detect/yolo_runs/loco_full_v3/weights/best.pt",
+   "loco": {
+    "small_load_carrier": 0.3698062898647179,
+    "forklift": 0.1540020098041359,
+    "pallet": 0.6455886761356329,
+    "stillage": 0.4732364839902974,
+    "pallet_truck": 0.23725329948928006
+   },
+   "coco": {
+    "sports ball": 0.13204359637017565,
+    "fork": 0.006442709866470287
+   },
+   "gate_loco": false,
+   "failures": [
+    "forklift: candidate AP_50=0.154 vs production 0.262, 95% CI of the difference [-0.147, -0.060] entirely below -0.01 (demonstrably regresses this class)",
+    "stillage: candidate AP_50=0.473 vs production 0.496, 95% CI of the difference [-0.034, -0.013] entirely below -0.01 (demonstrably regresses this class)",
+    "pallet_truck: candidate AP_50=0.237 vs production 0.278, 95% CI of the difference [-0.057, -0.024] entirely below -0.01 (demonstrably regresses this class)"
+   ]
+  },
+  {
+   "k": "d4_continue_r2_s2",
+   "variant": "continue",
+   "round": 2,
+   "seed": 2,
+   "start": "~/claude_review_ctrl/runs/d4_restart_r1_s2/weights/last.pt",
+   "loco": {
+    "small_load_carrier": 0.36763241177094375,
+    "forklift": 0.18261803414536423,
+    "pallet": 0.6466399205735928,
+    "stillage": 0.4645957198834356,
+    "pallet_truck": 0.22345398554692128
+   },
+   "coco": {
+    "sports ball": 0.2006963583933344,
+    "fork": 0.008413943427273446
+   },
+   "gate_loco": false,
+   "failures": [
+    "small_load_carrier: candidate AP_50=0.368 vs production 0.385, 95% CI of the difference [-0.023, -0.011] entirely below -0.01 (demonstrably regresses this class)",
+    "forklift: candidate AP_50=0.183 vs production 0.262, 95% CI of the difference [-0.125, -0.028] entirely below -0.01 (demonstrably regresses this class)",
+    "stillage: candidate AP_50=0.465 vs production 0.496, 95% CI of the difference [-0.043, -0.021] entirely below -0.01 (demonstrably regresses this class)",
+    "pallet_truck: candidate AP_50=0.223 vs production 0.278, 95% CI of the difference [-0.074, -0.037] entirely below -0.01 (demonstrably regresses this class)"
+   ]
+  },
+  {
+   "k": "d4_restart_r3_s2",
+   "variant": "restart",
+   "round": 3,
+   "seed": 2,
+   "start": "~/Desktop/Zero-Shot-models-Logistics/runs/detect/yolo_runs/loco_full_v3/weights/best.pt",
+   "loco": {
+    "small_load_carrier": 0.36835808937150977,
+    "forklift": 0.14112599174976367,
+    "pallet": 0.6446090496645666,
+    "stillage": 0.4654048494474443,
+    "pallet_truck": 0.22711766958216112
+   },
+   "coco": {
+    "sports ball": 0.17007539161957477,
+    "fork": 0.006165840699509119,
+    "tennis racket": 0.03421477149147629
+   },
+   "gate_loco": false,
+   "failures": [
+    "small_load_carrier: candidate AP_50=0.368 vs production 0.385, 95% CI of the difference [-0.021, -0.011] entirely below -0.01 (demonstrably regresses this class)",
+    "forklift: candidate AP_50=0.141 vs production 0.262, 95% CI of the difference [-0.162, -0.070] entirely below -0.01 (demonstrably regresses this class)",
+    "stillage: candidate AP_50=0.465 vs production 0.496, 95% CI of the difference [-0.041, -0.019] entirely below -0.01 (demonstrably regresses this class)",
+    "pallet_truck: candidate AP_50=0.227 vs production 0.278, 95% CI of the difference [-0.067, -0.033] entirely below -0.01 (demonstrably regresses this class)"
+   ]
+  },
+  {
+   "k": "d4_continue_r3_s2",
+   "variant": "continue",
+   "round": 3,
+   "seed": 2,
+   "start": "~/claude_review_ctrl/runs/d4_continue_r2_s2/weights/last.pt",
+   "loco": {
+    "small_load_carrier": 0.3624111254615225,
+    "forklift": 0.13612886243394146,
+    "pallet": 0.646000034739223,
+    "stillage": 0.46553650847994194,
+    "pallet_truck": 0.21162584541839383
+   },
+   "coco": {
+    "sports ball": 0.22248745542024015,
+    "fork": 0.008851219024574765,
+    "tennis racket": 0.035577336051236676
+   },
+   "gate_loco": false,
+   "failures": [
+    "small_load_carrier: candidate AP_50=0.362 vs production 0.385, 95% CI of the difference [-0.027, -0.017] entirely below -0.01 (demonstrably regresses this class)",
+    "forklift: candidate AP_50=0.136 vs production 0.262, 95% CI of the difference [-0.168, -0.079] entirely below -0.01 (demonstrably regresses this class)",
+    "stillage: candidate AP_50=0.466 vs production 0.496, 95% CI of the difference [-0.043, -0.018] entirely below -0.01 (demonstrably regresses this class)",
+    "pallet_truck: candidate AP_50=0.212 vs production 0.278, 95% CI of the difference [-0.087, -0.048] entirely below -0.01 (demonstrably regresses this class)"
+   ]
+  },
+  {
+   "k": "d4_restart_r4_s2",
+   "variant": "restart",
+   "round": 4,
+   "seed": 2,
+   "start": "~/Desktop/Zero-Shot-models-Logistics/runs/detect/yolo_runs/loco_full_v3/weights/best.pt",
+   "loco": {
+    "small_load_carrier": 0.3717382813641187,
+    "forklift": 0.1290163977555337,
+    "pallet": 0.6448198203248052,
+    "stillage": 0.45223758702029776,
+    "pallet_truck": 0.22618003711989973
+   },
+   "coco": {
+    "sports ball": 0.1665425334070596,
+    "fork": 0.010475728639063202,
+    "tennis racket": 0.04857492314741636,
+    "parking meter": 0.18129619900100863
+   },
+   "gate_loco": false,
+   "failures": [
+    "forklift: candidate AP_50=0.129 vs production 0.262, 95% CI of the difference [-0.174, -0.082] entirely below -0.01 (demonstrably regresses this class)",
+    "stillage: candidate AP_50=0.452 vs production 0.496, 95% CI of the difference [-0.057, -0.033] entirely below -0.01 (demonstrably regresses this class)",
+    "pallet_truck: candidate AP_50=0.226 vs production 0.278, 95% CI of the difference [-0.069, -0.036] entirely below -0.01 (demonstrably regresses this class)"
+   ]
+  },
+  {
+   "k": "d4_continue_r4_s2",
+   "variant": "continue",
+   "round": 4,
+   "seed": 2,
+   "start": "~/claude_review_ctrl/runs/d4_continue_r3_s2/weights/last.pt",
+   "loco": {
+    "small_load_carrier": 0.3644720648604357,
+    "forklift": 0.1292297693327086,
+    "pallet": 0.6446224296600009,
+    "stillage": 0.454036611657059,
+    "pallet_truck": 0.2069781306482544
+   },
+   "coco": {
+    "sports ball": 0.23707957665826782,
+    "fork": 0.0102563244339037,
+    "tennis racket": 0.05813125463686631,
+    "parking meter": 0.15032910667995877
+   },
+   "gate_loco": false,
+   "failures": [
+    "small_load_carrier: candidate AP_50=0.364 vs production 0.385, 95% CI of the difference [-0.026, -0.015] entirely below -0.01 (demonstrably regresses this class)",
+    "forklift: candidate AP_50=0.129 vs production 0.262, 95% CI of the difference [-0.176, -0.081] entirely below -0.01 (demonstrably regresses this class)",
+    "stillage: candidate AP_50=0.454 vs production 0.496, 95% CI of the difference [-0.054, -0.029] entirely below -0.01 (demonstrably regresses this class)",
+    "pallet_truck: candidate AP_50=0.207 vs production 0.278, 95% CI of the difference [-0.089, -0.053] entirely below -0.01 (demonstrably regresses this class)"
+   ]
+  },
+  {
+   "k": "d4_restart_r5_s2",
+   "variant": "restart",
+   "round": 5,
+   "seed": 2,
+   "start": "~/Desktop/Zero-Shot-models-Logistics/runs/detect/yolo_runs/loco_full_v3/weights/best.pt",
+   "loco": {
+    "small_load_carrier": 0.3690154215246504,
+    "forklift": 0.15941532061322722,
+    "pallet": 0.6454133209024185,
+    "stillage": 0.45784044276649094,
+    "pallet_truck": 0.24270621334488995
+   },
+   "coco": {
+    "sports ball": 0.17266361541643224,
+    "fork": 0.018833109348624637,
+    "tennis racket": 0.04631251984489914,
+    "parking meter": 0.1769652855081687,
+    "carrot": 0.04717985459950382
+   },
+   "gate_loco": false,
+   "failures": [
+    "small_load_carrier: candidate AP_50=0.369 vs production 0.385, 95% CI of the difference [-0.020, -0.010] entirely below -0.01 (demonstrably regresses this class)",
+    "forklift: candidate AP_50=0.159 vs production 0.262, 95% CI of the difference [-0.147, -0.055] entirely below -0.01 (demonstrably regresses this class)",
+    "stillage: candidate AP_50=0.458 vs production 0.496, 95% CI of the difference [-0.050, -0.026] entirely below -0.01 (demonstrably regresses this class)",
+    "pallet_truck: candidate AP_50=0.243 vs production 0.278, 95% CI of the difference [-0.053, -0.019] entirely below -0.01 (demonstrably regresses this class)"
+   ]
+  },
+  {
+   "k": "d4_continue_r5_s2",
+   "variant": "continue",
+   "round": 5,
+   "seed": 2,
+   "start": "~/claude_review_ctrl/runs/d4_continue_r4_s2/weights/last.pt",
+   "loco": {
+    "small_load_carrier": 0.36236413141019896,
+    "forklift": 0.14278172601046452,
+    "pallet": 0.6449351727405995,
+    "stillage": 0.4443708736330054,
+    "pallet_truck": 0.2111398698651638
+   },
+   "coco": {
+    "sports ball": 0.26771166806343105,
+    "fork": 0.00838223260420418,
+    "tennis racket": 0.0723438574920259,
+    "parking meter": 0.2276527221834195,
+    "carrot": 0.04538373826849167
+   },
+   "gate_loco": false,
+   "failures": [
+    "small_load_carrier: candidate AP_50=0.362 vs production 0.385, 95% CI of the difference [-0.028, -0.016] entirely below -0.01 (demonstrably regresses this class)",
+    "forklift: candidate AP_50=0.143 vs production 0.262, 95% CI of the difference [-0.156, -0.068] entirely below -0.01 (demonstrably regresses this class)",
+    "stillage: candidate AP_50=0.444 vs production 0.496, 95% CI of the difference [-0.063, -0.038] entirely below -0.01 (demonstrably regresses this class)",
+    "pallet_truck: candidate AP_50=0.211 vs production 0.278, 95% CI of the difference [-0.084, -0.046] entirely below -0.01 (demonstrably regresses this class)"
+   ]
+  },
+  {
+   "k": "d4_restart_r6_s2",
+   "variant": "restart",
+   "round": 6,
+   "seed": 2,
+   "start": "~/Desktop/Zero-Shot-models-Logistics/runs/detect/yolo_runs/loco_full_v3/weights/best.pt",
+   "loco": {
+    "small_load_carrier": 0.364238709879946,
+    "forklift": 0.1554334215380867,
+    "pallet": 0.6446406218472728,
+    "stillage": 0.4567835970306648,
+    "pallet_truck": 0.22656414304991107
+   },
+   "coco": {
+    "sports ball": 0.18893984582582452,
+    "fork": 0.005463359148939202,
+    "tennis racket": 0.03964437285009442,
+    "parking meter": 0.1755703778962438,
+    "carrot": 0.03997588386780538,
+    "microwave": 0.2618188000271546
+   },
+   "gate_loco": false,
+   "failures": [
+    "small_load_carrier: candidate AP_50=0.364 vs production 0.385, 95% CI of the difference [-0.025, -0.014] entirely below -0.01 (demonstrably regresses this class)",
+    "forklift: candidate AP_50=0.155 vs production 0.262, 95% CI of the difference [-0.144, -0.058] entirely below -0.01 (demonstrably regresses this class)",
+    "stillage: candidate AP_50=0.457 vs production 0.496, 95% CI of the difference [-0.050, -0.026] entirely below -0.01 (demonstrably regresses this class)",
+    "pallet_truck: candidate AP_50=0.227 vs production 0.278, 95% CI of the difference [-0.068, -0.036] entirely below -0.01 (demonstrably regresses this class)"
+   ]
+  },
+  {
+   "k": "d4_continue_r6_s2",
+   "variant": "continue",
+   "round": 6,
+   "seed": 2,
+   "start": "~/claude_review_ctrl/runs/d4_continue_r5_s2/weights/last.pt",
+   "loco": {
+    "small_load_carrier": 0.35871652823139966,
+    "forklift": 0.15639236413419058,
+    "pallet": 0.6428242107582127,
+    "stillage": 0.45869580256423925,
+    "pallet_truck": 0.20235360787906806
+   },
+   "coco": {
+    "sports ball": 0.28097279181375995,
+    "fork": 0.005629744373920928,
+    "tennis racket": 0.08310874531651015,
+    "parking meter": 0.22303325379909988,
+    "carrot": 0.04764319105450672,
+    "microwave": 0.2566996521155257
+   },
+   "gate_loco": false,
+   "failures": [
+    "small_load_carrier: candidate AP_50=0.359 vs production 0.385, 95% CI of the difference [-0.031, -0.020] entirely below -0.01 (demonstrably regresses this class)",
+    "forklift: candidate AP_50=0.156 vs production 0.262, 95% CI of the difference [-0.145, -0.058] entirely below -0.01 (demonstrably regresses this class)",
+    "stillage: candidate AP_50=0.459 vs production 0.496, 95% CI of the difference [-0.051, -0.025] entirely below -0.01 (demonstrably regresses this class)",
+    "pallet_truck: candidate AP_50=0.202 vs production 0.278, 95% CI of the difference [-0.094, -0.058] entirely below -0.01 (demonstrably regresses this class)"
+   ]
+  }
+ ]
+}

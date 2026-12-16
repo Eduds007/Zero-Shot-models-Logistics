@@ -1,0 +1,32 @@
+{
+ "cache_now": 2820,
+ "cache_then": 1760,
+ "train": {
+  "orig": 2965,
+  "rebuilt": 2965,
+  "only_orig": 0,
+  "only_rebuilt": 0,
+  "labels_identical": 2965,
+  "labels_within_0.002": 0,
+  "labels_differ": 0,
+  "boxes": [
+   53938,
+   53938
+  ],
+  "examples": []
+ },
+ "val": {
+  "orig": 187,
+  "rebuilt": 187,
+  "only_orig": 0,
+  "only_rebuilt": 0,
+  "labels_identical": 187,
+  "labels_within_0.002": 0,
+  "labels_differ": 0,
+  "boxes": [
+   5412,
+   5412
+  ],
+  "examples": []
+ }
+}

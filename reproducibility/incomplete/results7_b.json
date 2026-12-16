@@ -1,0 +1,321 @@
+{
+ "design": "DESIGN FIXED 2026-12-07 BEFORE RESULTS (supervisor's test 2: effect of the human review, platform only).\nBase: clean recipe-g batch i4_H_s0 (held-out day 20261005 excluded; LOCO replay, pseudo-labelled LOCO train,\nenvironment frames and validation split unchanged). Only the platform frames differ.\nCandidate pool: SAM 3 \"yellow robot platform\", gate threshold lowered from 0.5 to 0.3 (scan 2026-12-07), frames of\n20261005 (held out) and 20261102 (day of the independent test frames) excluded. Near-identical frames removed\n(mean abs. difference of 160x90 grey images < 6 to any kept frame, in capture order).\n  C reviewed:   the 66 approved training frames (SAM 3 boxes at 0.5, as reviewed) + 5 frames the operator approved\n                among the new candidates (boxes at 0.3, as shown)  -> 50 distinct frames, all used in every seed.\n  B unreviewed: every frame of the pool with its SAM 3 boxes at 0.3, nobody looking -> 60 distinct frames, of which\n                10 were rejected by the operator; 50 drawn per seed (random.Random(1300 + seed)).\nFrames used as platform frames are removed from the environment frames, so B and C contain the same kind of images\nand differ in the platform labels and in the 50-of-60 draw. Known classes on platform frames: base detector\nloco_full_v3 at 0.5 without overlap with platform boxes (as build_training_batch). Copy-paste regenerated (3/source).\nTraining: batch 8, 30 epochs, last.pt, seeds 0-4 for both variants.\nMetrics: AP50 of the five LOCO classes; platform AP50 on the lab 30, Roboflow 50 and (when hand-corrected) the 88\nindependent frames of 20261102; share of LOCO validation images with a platform detection >= 0.5.\nA review effect on a metric is demonstrated if the 95 % paired-bootstrap CI of C - B excludes 0 in the same direction\nin at least 3 of 5 seeds. All results reported. Resumable: results7.json is written after every run.",
+ "pools": {
+  "C": [
+   "capture_20260917_095438_918436.jpg",
+   "capture_20260917_105426_117610.jpg",
+   "capture_20260917_105426_454444.jpg",
+   "capture_20260917_105426_781995.jpg",
+   "capture_20260917_105427_456653.jpg",
+   "capture_20260917_105427_782394.jpg",
+   "capture_20260917_105428_118708.jpg",
+   "capture_20260917_105428_454758.jpg",
+   "capture_20260917_105428_783029.jpg",
+   "capture_20260917_105429_453233.jpg",
+   "capture_20260917_105429_783522.jpg",
+   "capture_20260917_105430_124627.jpg",
+   "capture_20260917_105430_456020.jpg",
+   "capture_20260917_105430_787070.jpg",
+   "capture_20260917_105431_118571.jpg",
+   "capture_20260917_105431_785321.jpg",
+   "capture_20260917_105432_785715.jpg",
+   "capture_20260917_105433_121563.jpg",
+   "capture_20260917_105433_453213.jpg",
+   "capture_20260917_105434_126910.jpg",
+   "capture_20260917_105434_794858.jpg",
+   "capture_20260917_105435_455073.jpg",
+   "capture_20260917_105435_780983.jpg",
+   "capture_20260917_105436_124764.jpg",
+   "capture_20260917_105437_121445.jpg",
+   "capture_20260917_105438_133633.jpg",
+   "capture_20260917_105438_802976.jpg",
+   "capture_20260917_105439_121457.jpg",
+   "capture_20260917_105439_783901.jpg",
+   "capture_20260917_105440_121141.jpg",
+   "capture_20260917_105440_461449.jpg",
+   "capture_20260917_105440_785775.jpg",
+   "capture_20260917_105441_784093.jpg",
+   "capture_20260917_105442_116623.jpg",
+   "capture_20260917_105442_461592.jpg",
+   "capture_20260917_105442_786953.jpg",
+   "capture_20260917_105443_786185.jpg",
+   "capture_20260917_105444_474200.jpg",
+   "capture_20260917_105445_455795.jpg",
+   "capture_20260917_105445_791600.jpg",
+   "capture_20260917_105446_462871.jpg",
+   "capture_20260917_105447_125810.jpg",
+   "capture_20260917_105448_787480.jpg",
+   "capture_20260917_105449_121419.jpg",
+   "capture_20260917_105449_458784.jpg",
+   "capture_20260917_105450_135056.jpg",
+   "capture_20260917_105450_789555.jpg",
+   "capture_20260917_105513_132649.jpg",
+   "capture_20260917_105514_130109.jpg",
+   "capture_20260917_105514_466620.jpg"
+  ],
+  "B": [
+   "capture_20260916_151948_405928.jpg",
+   "capture_20260917_095438_918436.jpg",
+   "capture_20260917_105426_117610.jpg",
+   "capture_20260917_105426_454444.jpg",
+   "capture_20260917_105426_781995.jpg",
+   "capture_20260917_105427_456653.jpg",
+   "capture_20260917_105427_782394.jpg",
+   "capture_20260917_105428_118708.jpg",
+   "capture_20260917_105428_454758.jpg",
+   "capture_20260917_105428_783029.jpg",
+   "capture_20260917_105429_453233.jpg",
+   "capture_20260917_105429_783522.jpg",
+   "capture_20260917_105430_124627.jpg",
+   "capture_20260917_105430_456020.jpg",
+   "capture_20260917_105430_787070.jpg",
+   "capture_20260917_105431_118571.jpg",
+   "capture_20260917_105431_785321.jpg",
+   "capture_20260917_105432_785715.jpg",
+   "capture_20260917_105433_121563.jpg",
+   "capture_20260917_105433_453213.jpg",
+   "capture_20260917_105434_126910.jpg",
+   "capture_20260917_105434_794858.jpg",
+   "capture_20260917_105435_455073.jpg",
+   "capture_20260917_105435_780983.jpg",
+   "capture_20260917_105436_124764.jpg",
+   "capture_20260917_105437_121445.jpg",
+   "capture_20260917_105438_133633.jpg",
+   "capture_20260917_105438_802976.jpg",
+   "capture_20260917_105439_121457.jpg",
+   "capture_20260917_105439_783901.jpg",
+   "capture_20260917_105440_121141.jpg",
+   "capture_20260917_105440_461449.jpg",
+   "capture_20260917_105440_785775.jpg",
+   "capture_20260917_105441_784093.jpg",
+   "capture_20260917_105442_116623.jpg",
+   "capture_20260917_105442_461592.jpg",
+   "capture_20260917_105442_786953.jpg",
+   "capture_20260917_105443_786185.jpg",
+   "capture_20260917_105444_474200.jpg",
+   "capture_20260917_105445_455795.jpg",
+   "capture_20260917_105445_791600.jpg",
+   "capture_20260917_105446_462871.jpg",
+   "capture_20260917_105447_125810.jpg",
+   "capture_20260917_105448_787480.jpg",
+   "capture_20260917_105449_121419.jpg",
+   "capture_20260917_105449_458784.jpg",
+   "capture_20260917_105450_135056.jpg",
+   "capture_20260917_105450_789555.jpg",
+   "capture_20260917_105510_467380.jpg",
+   "capture_20260917_105511_131699.jpg",
+   "capture_20260917_105511_799257.jpg",
+   "capture_20260917_105512_127410.jpg",
+   "capture_20260917_105512_795890.jpg",
+   "capture_20260917_105513_132649.jpg",
+   "capture_20260917_105513_466990.jpg",
+   "capture_20260917_105513_800890.jpg",
+   "capture_20260917_105514_130109.jpg",
+   "capture_20260917_105514_466620.jpg",
+   "capture_20260917_105515_135763.jpg",
+   "capture_20260917_105515_466817.jpg"
+  ],
+  "B_rejected": [
+   "capture_20260916_151948_405928.jpg",
+   "capture_20260917_105510_467380.jpg",
+   "capture_20260917_105511_131699.jpg",
+   "capture_20260917_105511_799257.jpg",
+   "capture_20260917_105512_127410.jpg",
+   "capture_20260917_105512_795890.jpg",
+   "capture_20260917_105513_466990.jpg",
+   "capture_20260917_105513_800890.jpg",
+   "capture_20260917_105515_135763.jpg",
+   "capture_20260917_105515_466817.jpg"
+  ]
+ },
+ "runs": [
+  {
+   "k": "q7_C_s1",
+   "v": "C",
+   "seed": 1,
+   "manifest": {
+    "platform_frames": 50,
+    "platform_boxes": 50,
+    "operator_rejected": 0,
+    "copy_paste": 150,
+    "train_images": 2521,
+    "env_removed": 5
+   },
+   "weights": "~/claude_review_ctrl/runs/q7_C_s1/weights/last.pt",
+   "scores": {
+    "small_load_carrier": 0.38687577252745253,
+    "forklift": 0.19280772386380857,
+    "pallet": 0.6355515383074626,
+    "stillage": 0.4578026335367307,
+    "pallet_truck": 0.25752789709249685,
+    "iw_hub": 0.9661659562926871,
+    "iw_hub_roboflow": 0.2403927581746589,
+    "platform_fp_share_loco_val": 0.000878348704435661
+   }
+  },
+  {
+   "k": "q7_B_s1",
+   "v": "B",
+   "seed": 1,
+   "manifest": {
+    "platform_frames": 50,
+    "platform_boxes": 57,
+    "operator_rejected": 9,
+    "copy_paste": 171,
+    "train_images": 2533,
+    "env_removed": 14
+   },
+   "weights": "~/claude_review_ctrl/runs/q7_B_s1/weights/last.pt",
+   "scores": {
+    "small_load_carrier": 0.3934380077960655,
+    "forklift": 0.20424396608137108,
+    "pallet": 0.6340175751502504,
+    "stillage": 0.4688528090870472,
+    "pallet_truck": 0.24454868495609672,
+    "iw_hub": 0.9546332893278189,
+    "iw_hub_roboflow": 0.3336937790669249,
+    "platform_fp_share_loco_val": 0.000878348704435661
+   }
+  },
+  {
+   "k": "q7_C_s3",
+   "v": "C",
+   "seed": 3,
+   "manifest": {
+    "platform_frames": 50,
+    "platform_boxes": 50,
+    "operator_rejected": 0,
+    "copy_paste": 150,
+    "train_images": 2521,
+    "env_removed": 5
+   },
+   "weights": "~/claude_review_ctrl/runs/q7_C_s3/weights/last.pt",
+   "scores": {
+    "small_load_carrier": 0.3833387654816074,
+    "forklift": 0.22079351358969612,
+    "pallet": 0.6347220974637839,
+    "stillage": 0.4627338341613681,
+    "pallet_truck": 0.27119013475094195,
+    "iw_hub": 0.9765724534169118,
+    "iw_hub_roboflow": 0.2264893986925488,
+    "platform_fp_share_loco_val": 0.0004391743522178305
+   }
+  },
+  {
+   "k": "q7_B_s3",
+   "v": "B",
+   "seed": 3,
+   "manifest": {
+    "platform_frames": 50,
+    "platform_boxes": 56,
+    "operator_rejected": 9,
+    "copy_paste": 168,
+    "train_images": 2532,
+    "env_removed": 12
+   },
+   "weights": "~/claude_review_ctrl/runs/q7_B_s3/weights/last.pt",
+   "scores": {
+    "small_load_carrier": 0.3868933544984942,
+    "forklift": 0.2203451259698139,
+    "pallet": 0.6374839952091371,
+    "stillage": 0.45897164914217553,
+    "pallet_truck": 0.25969625707566535,
+    "iw_hub": 0.9297629762976297,
+    "iw_hub_roboflow": 0.39175793546415183,
+    "platform_fp_share_loco_val": 0.0
+   }
+  }
+ ],
+ "cmp": [
+  {
+   "seed": 1,
+   "C": {
+    "small_load_carrier": 0.38687577252745253,
+    "forklift": 0.19280772386380857,
+    "pallet": 0.6355515383074626,
+    "stillage": 0.4578026335367307,
+    "pallet_truck": 0.25752789709249685,
+    "iw_hub": 0.47906851102338266
+   },
+   "B": {
+    "small_load_carrier": 0.3934380077960655,
+    "forklift": 0.20424396608137108,
+    "pallet": 0.6340175751502504,
+    "stillage": 0.4688528090870472,
+    "pallet_truck": 0.24454868495609672,
+    "iw_hub": 0.5493225549970647
+   },
+   "ci_C_minus_B": {
+    "small_load_carrier": [
+     -0.010586735387111154,
+     -0.0023862000408204228
+    ],
+    "forklift": [
+     -0.03870699867974627,
+     0.01162530172513507
+    ],
+    "pallet": [
+     -0.0013366735506349198,
+     0.00270354833036919
+    ],
+    "stillage": [
+     -0.0224791586796001,
+     -0.0008954161680874027
+    ],
+    "pallet_truck": [
+     -0.00094238641033963,
+     0.025705808924168183
+    ],
+    "iw_hub": [
+     -0.12077472859349742,
+     -0.025278722401608066
+    ]
+   }
+  },
+  {
+   "seed": 3,
+   "C": {
+    "small_load_carrier": 0.3833387654816074,
+    "forklift": 0.22079351358969612,
+    "pallet": 0.6347220974637839,
+    "stillage": 0.4627338341613681,
+    "pallet_truck": 0.27119013475094195,
+    "iw_hub": 0.5020343778465481
+   },
+   "B": {
+    "small_load_carrier": 0.3868933544984942,
+    "forklift": 0.2203451259698139,
+    "pallet": 0.6374839952091371,
+    "stillage": 0.45897164914217553,
+    "pallet_truck": 0.25969625707566535,
+    "iw_hub": 0.57076289471731
+   },
+   "ci_C_minus_B": {
+    "small_load_carrier": [
+     -0.007484542944269293,
+     0.001108407535835204
+    ],
+    "forklift": [
+     -0.03457311350718203,
+     0.03737487461709555
+    ],
+    "pallet": [
+     -0.0037453226167316164,
+     0.0003734188382297441
+    ],
+    "stillage": [
+     -0.0058604554766123265,
+     0.012786825049661088
+    ],
+    "pallet_truck": [
+     -0.0006941181191360016,
+     0.024063268268583758
+    ],
+    "iw_hub": [
+     -0.13168095004610872,
+     -0.010261016391276231
+    ]
+   }
+  }
+ ]
+}

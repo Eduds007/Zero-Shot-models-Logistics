@@ -1,0 +1,52 @@
+{
+  "runs": [
+    {
+      "variant": "b2_noreview_thr03",
+      "seed": 0,
+      "weights": "~/Desktop/Zero-Shot-models-Logistics/runs/detect/yolo_runs/baseline_b2_noreview_thr03_s0/weights/last.pt",
+      "loco": {
+        "small_load_carrier": 0.39127371558092444,
+        "forklift": 0.24921372111831683,
+        "pallet": 0.6351522239889023,
+        "stillage": 0.48122853020141865,
+        "pallet_truck": 0.2557583465612192
+      },
+      "iw_hub": {
+        "lab_video_30": 0.9965346534653466,
+        "roboflow_50": 0.3983530620915914
+      }
+    },
+    {
+      "variant": "b2_noreview_thr03",
+      "seed": 1,
+      "weights": "~/Desktop/Zero-Shot-models-Logistics/runs/detect/yolo_runs/baseline_b2_noreview_thr03_s1/weights/last.pt",
+      "loco": {
+        "small_load_carrier": 0.39239244103704213,
+        "forklift": 0.22329800015961412,
+        "pallet": 0.6362279399152062,
+        "stillage": 0.45675161888237376,
+        "pallet_truck": 0.25839699889247575
+      },
+      "iw_hub": {
+        "lab_video_30": 0.9362052967636086,
+        "roboflow_50": 0.3661200613640658
+      }
+    },
+    {
+      "variant": "b2_noreview_thr03",
+      "seed": 2,
+      "weights": "~/Desktop/Zero-Shot-models-Logistics/runs/detect/yolo_runs/baseline_b2_noreview_thr03_s2/weights/last.pt",
+      "loco": {
+        "small_load_carrier": 0.3981067183893771,
+        "forklift": 0.21845567198903776,
+        "pallet": 0.6365376820159016,
+        "stillage": 0.464057561278739,
+        "pallet_truck": 0.2672697656257786
+      },
+      "iw_hub": {
+        "lab_video_30": 0.9863085708617458,
+        "roboflow_50": 0.25714709515472695
+      }
+    }
+  ]
+}

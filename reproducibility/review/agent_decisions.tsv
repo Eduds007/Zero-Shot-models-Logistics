@@ -1,0 +1,290 @@
+F001	R	one box spans both arms and the space between them
+F002	A	box on the distant arm
+F003	A	both arms boxed
+F004	A	box on the arm
+F005	R	large box covers the middle arm, the cylinder and the space beside it
+F006	A	box on the platform
+F007	A	box on the platform
+F008	R	both boxes on forklifts
+F009	A	small box on a distant flat yellow object, probably the platform (uncertain)
+F010	R	box only on a fragment at the image edge; the large arm base on the left has no box
+F011	A	both arms boxed
+F012	R	box on the forklift
+F013	R	box on the forklift
+F014	A	box on the platform
+F015	A	both arms boxed
+F016	R	box on the forklift
+F017	A	both arms boxed
+F018	A	partial arm at the edge and the middle arm boxed
+F019	A	both arms boxed
+F020	R	box on the forklift
+F021	R	besides two correct boxes, a large box covers the overhead rail and the right arm together
+F022	A	box on the platform
+F023	A	box on the arm
+F024	R	box on the forklift
+F025	A	box on the platform
+F026	R	box on the forklift
+F027	R	the large arm in the middle has no box
+F028	R	box on the forklift
+F029	R	box only on a fragment at the image edge; the arm base on the left has no box
+F030	R	box only on a fragment at the image edge; the arm base on the left has no box
+F031	A	both arms boxed
+F032	R	box on the forklift
+F033	R	box only on a fragment at the image edge; the arm base on the left has no box
+F034	R	box on the forklift
+F035	R	box on the forklift
+F036	R	box on the yellow dumper
+F037	R	box on the forklift
+F038	A	both arms boxed
+F039	R	box on the forklift
+F040	A	box on the arm
+F041	R	a second box covers the middle arm and much of the space to its left, overlapping the first arm
+F042	R	box on the forklift
+F043	R	box only on a fragment at the image edge; the arm base on the left has no box
+F044	A	both arms boxed
+F045	A	box on the platform
+F046	R	besides two correct boxes, a large box spans the middle arm, the rail and the cylinder
+F047	R	box on the forklift
+F048	A	partial arm at the edge and the middle arm boxed
+F049	A	box on the platform
+F050	R	the right arm has two nested boxes, the outer one including the rail above it
+F051	R	box only on a fragment at the image edge; the arm base on the left has no box
+F052	A	partial arm at the edge and the middle arm boxed
+F053	A	box on the platform
+F054	R	box only on a fragment at the image edge; the arm base on the left has no box
+F055	A	both arms boxed
+F056	R	box only on a fragment at the image edge; the arm base on the left has no box
+F057	A	box on the platform
+F058	A	both arms boxed
+F059	A	box on the arm
+F060	R	a large box covers the middle arm, the cylinder and the space up to the table
+F061	R	box on the forklift
+F062	A	box on the platform
+F063	A	both arms boxed
+F064	R	box on the forklift
+F065	R	box on the forklift
+F066	A	box on the platform, slightly wide
+F067	R	box on the forklift
+F068	R	a large box covers the right arm, the rail and the cylinder
+F069	A	box on the platform
+F070	A	both arms boxed
+F071	R	box only on a fragment at the image edge; the arm base on the left has no box
+F072	R	box on the forklift
+F073	R	box on the forklift
+F074	A	box on the platform
+F075	R	box on the forklift
+F076	A	box on the arm
+F077	A	box on the platform at the image edge
+F078	R	box on the forklift
+F079	A	box on the platform
+F080	R	box on the forklift
+F081	A	box on the arm
+F082	A	box on the platform
+F083	A	box on the arm
+F084	R	box only on a fragment at the image edge; the arm base on the left has no box
+F085	A	partial arm at the edge and the middle arm boxed
+F086	R	box only on a fragment at the image edge; the arm base on the left has no box
+F087	A	box on the arm
+F088	A	box on the platform
+F089	R	box on a rounded yellow machine, not the flat platform
+F090	R	box only on a fragment at the image edge; the arm base on the left has no box
+F091	R	box only on a fragment at the image edge; the arm base on the left has no box
+F092	A	box on the arm at the image edge
+F093	R	box on the forklift
+F094	R	the platform is boxed, but a second tiny box sits on a distant yellow object that is probably not the platform (uncertain)
+F095	A	box on the platform
+F096	A	box on the arm
+F097	R	box on the forklift
+F098	R	besides two correct boxes, a large box spans the middle arm, the cylinder and the space up to the table
+F099	R	one arm boxed, but a second arm right of the monitor has no box
+F100	A	box on the arm (a second arm may be hidden behind the monitor; uncertain)
+F101	R	box on the forklift
+F102	A	box on the arm
+F103	R	box only on a fragment at the image edge; the arm base on the left has no box
+F104	R	box only on a fragment at the image edge; the arm base on the left has no box
+F105	A	both arms boxed
+F106	A	box on the arm
+F107	A	both arms boxed
+F108	R	besides two correct boxes, a large box spans the middle arm, the cylinder and the space up to the table
+F109	R	box on the forklift
+F110	R	besides two correct boxes, a large box spans the middle arm, the cylinder and the space up to the table
+F111	A	box on the platform
+F112	R	besides two correct boxes, a large box spans the middle arm, the cylinder and the space up to the table
+F113	A	box on the platform
+F114	A	box on the platform
+F115	R	besides two arm boxes, a large box covers both arms and the space between them
+F116	A	both arms boxed
+F117	R	box only on a fragment at the image edge; the arm base on the left has no box
+F118	A	both arms boxed
+F119	A	box on the arm
+F120	R	box only on a fragment at the image edge; the arm base on the left has no box
+F121	R	box only on the gripper at the image edge; the arm base on the left has no box
+F122	A	box on the arm
+F123	A	box on the platform
+F124	A	box on a flat yellow object at the right edge, probably the platform (uncertain)
+F125	A	both arms boxed
+F126	R	box on the forklift
+F127	A	box on the platform
+F128	A	both arms boxed
+F129	A	partial arm at the edge and the middle arm boxed
+F130	A	box on an orange object at the left edge, probably part of an arm (uncertain)
+F131	R	box on the forklift
+F132	R	both boxes on forklifts
+F133	R	box only on a fragment at the image edge; the arm base on the left has no box
+F134	A	box on the platform
+F135	A	both arms boxed
+F136	R	box on the forklift
+F137	R	box only on a fragment at the image edge; the arm base on the left has no box
+F138	A	box on the arm
+F139	R	box only on a fragment at the image edge; the arm base on the left has no box
+F140	R	box on the forklift
+F141	R	box only on a fragment at the image edge; the arm base on the left has no box
+F142	A	both arms boxed
+F143	A	box on the arm
+F144	R	box on the forklift
+F145	A	both arms boxed
+F146	R	the middle arm is boxed, but the large arm on the right has no box
+F147	R	box on a fragment at the top-left edge that is not clearly an arm; the arm base on the left has no box
+F148	A	both arms boxed
+F149	A	box on the platform
+F150	R	besides two correct boxes, a large box spans the middle arm, the cylinder and the space up to the table
+F151	A	both arms boxed
+F152	A	box on the platform
+F153	A	partial arm at the edge and the middle arm boxed
+F154	R	box on the forklift
+F155	R	the right arm has two nested boxes
+F156	A	box on the platform
+F157	R	box on the forklift
+F158	R	box on the forklift
+F159	R	box on the forklift
+F160	A	both arms boxed
+F161	R	the right arm has two nested boxes
+F162	R	box on the forklift
+F163	A	both arms boxed
+F164	R	box on the forklift
+F165	R	besides two correct boxes, a large box spans the middle arm, the cylinder and the space up to the table
+F166	A	box on the platform
+F167	R	box on the forklift
+F168	R	box on the yellow dumper
+F169	R	besides two correct boxes, a large box spans the middle arm, the cylinder and the space up to the table
+F170	R	besides two correct boxes, a large box spans the middle arm, the cylinder and the space up to the table
+F171	R	box on a fragment at the top-left edge that is not clearly an arm; the arm base on the left has no box
+F172	R	box only on a fragment at the image edge; the arm base on the left has no box
+F173	A	box on the arm
+F174	R	box on a small fragment at the top-left edge that is not clearly an arm
+F175	R	box on the forklift
+F176	R	the left box includes the overhead rail far above the arm
+F177	A	partial arm at the edge and the middle arm boxed
+F178	R	box on the forklift
+F179	R	box on the forklift
+F180	R	box on the forklift
+F181	A	box on the platform
+F182	A	both arms boxed
+F183	A	box on the platform
+F184	R	box on the forklift
+F185	R	box on the forklift
+F186	A	box on the platform
+F187	R	box on the forklift
+F188	R	box only on a fragment at the image edge; the arm base on the left has no box
+F189	A	partial arm at the edge and the middle arm boxed
+F190	A	box on the platform
+F191	A	box on the arm
+F192	R	box on the forklift
+F193	R	box on the forklift
+F194	R	box on the forklift
+F195	A	both arms boxed
+F196	R	box on a fragment at the top-left edge that is not clearly an arm
+F197	A	box on the platform
+F198	R	box on the forklift
+F199	R	box on the forklift
+F200	R	box on the forklift
+F201	R	box only on a fragment at the image edge; the arm base on the left has no box
+F202	A	box on the platform
+F203	A	box on the platform at the image edge
+F204	A	box on the platform
+F205	A	box on the arm
+F206	R	box on the forklift
+F207	R	box only on a fragment at the image edge; the arm base on the left has no box
+F208	R	besides two correct boxes, a large box spans the right arm, the rail and the cylinder
+F209	R	box on the forklift
+F210	A	box on the platform
+F211	R	besides two correct boxes, a large box spans both arms, the rail and the cylinder
+F212	A	both arms boxed
+F213	R	box only on a fragment at the image edge; the arm base on the left has no box
+F214	R	box on the forklift
+F215	A	box on the arm
+F216	R	besides two correct boxes, a large box spans the middle arm, the cylinder and the space up to the table
+F217	R	box on the yellow dumper
+F218	R	both boxes on forklifts
+F219	A	box on the platform
+F220	R	box on a small fragment at the left edge that is not clearly an arm
+F221	R	box only on a fragment at the image edge; the arm base on the left has no box
+F222	R	box only on a fragment at the image edge; the arm base on the left has no box
+F223	R	box on the forklift
+F224	R	box only on a fragment at the image edge; the arm base on the left has no box
+F225	A	box on the arm
+F226	A	both arms boxed
+F227	R	box on the forklift
+F228	A	box on the platform
+F229	R	box on the forklift
+F230	R	both boxes on forklifts
+F231	R	both boxes on forklifts
+F232	A	partial arm at the edge and the middle arm boxed
+F233	R	box on the forklift
+F234	R	box only on a fragment at the image edge; the arm base on the left has no box
+F235	R	box only on a fragment at the image edge; the arm base on the left has no box
+F236	R	box only on a fragment at the image edge; the arm base on the left has no box
+F237	A	partial arm at the edge and the middle arm boxed
+F238	A	box on the platform at the image edge
+F239	A	box on the platform at the image edge
+F240	R	box only on a fragment at the image edge; the arm base on the left has no box
+F241	A	box on the platform
+F242	R	box only on a fragment at the image edge; the arm base on the left has no box
+F243	R	box on the forklift
+F244	R	besides two correct boxes, a large box spans the middle arm, the cylinder and the space up to the table
+F245	A	box on the arm
+F246	R	box only on a fragment at the image edge; the arm base on the left has no box
+F247	A	box on the arm
+F248	A	box on the platform
+F249	R	box only on a fragment at the image edge; the arm base on the left has no box
+F250	R	box on the forklift
+F251	R	one arm boxed, but the arm at the right edge has no box
+F252	A	box on a flat yellow object at the right edge, probably the platform (uncertain)
+F253	A	box on the platform
+F254	R	box only on a fragment at the image edge; the arm base on the left has no box
+F255	A	box on the platform
+F256	A	both arms boxed
+F257	A	box on the arm
+F258	R	the left arm has two overlapping boxes, and a large box spans the middle arm, the cylinder and the space up to the table
+F259	A	both arms boxed
+F260	A	partial arm at the edge and the middle arm boxed
+F261	A	box on the distant platform
+F262	R	box only on a fragment at the image edge; the arm base on the left has no box
+F263	A	both arms boxed
+F264	R	one arm boxed, but a second arm right of the monitor has no box
+F265	A	box on the arm
+F266	R	one arm boxed, but a second arm right of the monitor has no box
+F267	R	box on the forklift
+F268	A	both arms boxed
+F269	A	box on the arm
+F270	A	both arms boxed
+F271	A	both arms boxed
+F272	R	box on the forklift
+F273	A	both arms boxed
+F274	R	box only on a fragment at the image edge; the arm base on the left has no box
+F275	A	both arms boxed
+F276	R	box on the forklift
+F277	R	box on the forklift
+F278	A	both arms boxed
+F279	A	box on the arm
+F280	A	both arms boxed
+F281	A	box on the platform
+F282	R	the right arm has two nested boxes
+F283	A	box on the platform
+F284	R	besides two correct boxes, a large box spans the middle arm, the cylinder and the space up to the table
+F285	A	box on the distant platform
+F286	R	besides two correct boxes, a large box spans the middle arm, the rail and the cylinder
+F287	R	one arm boxed, but a second arm right of the monitor has no box
+F288	R	box on the forklift
+F289	A	partial arm at the edge and the middle arm boxed
+F290	A	box on the platform

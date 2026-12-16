@@ -1,0 +1,20 @@
+thesis_label,result_file,script
+tab:zero_shot_comparison,results/zero_shot_eval.json,"scripts/late_experiments/zs_rerun.py, zs_eval.py"
+tab:sam3_label_quality,../dataset/pipeline/sam3_label_quality.json,../dataset/pipeline/sam3_label_quality.py
+tab:sam3_vs_human,../dataset/pipeline/self_training/results_loco_sam3_vs_human.json,../dataset/pipeline/loco_sam3_vs_human.py
+tab:synthetic_mix,../dataset/pipeline/self_training/results_loco_synthetic_mix.json,../dataset/pipeline/loco_synthetic_mix.py
+"tab:recipes, tab:app_recipes",../dataset/pipeline/self_training/results_baselines.json,../dataset/pipeline/baselines.py
+tab:teacher,"../dataset/pipeline/self_training/results_robot.json, results_robot_prodteacher.json",../dataset/pipeline/self_training.py
+tab:app_oracle,../dataset/pipeline/self_training/results_oracle_annotator.json,../dataset/pipeline/oracle_annotator.py
+tab:oracle_clean,results/results3.json,scripts/late_experiments/q3.py
+"fig:guidelines, tab:app_data, tab:app_data_arm, tab:app_data_replay",results/results4.json,scripts/late_experiments/q4.py
+fig:saturation,../dataset/pipeline/saturation/results.json,../dataset/pipeline/saturation_test.py
+"tab:rounds, tab:app_rounds",results/results5.json,scripts/late_experiments/q5.py
+tab:real_round,../dataset/pipeline/self_training/results_pipeline_round_20261102.json,../dataset/pipeline/run_finetune.py
+tab:app_gate,results/results2.json,scripts/late_experiments/queue2.py
+"tab:gate_transfer, tab:app_gate_transfer",results/gate_study.json,"scripts/late_experiments/gate_study.py, gate_eval.py"
+"tab:review, tab:app_review",results/results.json,scripts/late_experiments/review_ctrl.py
+tab:llm_review,review/agent_vs_operator.json,scripts/late_experiments/score.py
+tab:llm_adjudication,"review/second_review_decisions.csv, second_review_manifest.json",(counted from the decisions)
+tab:llm_review_training,results/results_claude_review.json,scripts/late_experiments/claude_review.py
+tab:components,results/abcd.json,scripts/late_experiments/abcd.py

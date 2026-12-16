@@ -1,0 +1,452 @@
+{
+ "design": "DESIGN FIXED 2026-11-24 BEFORE RESULTS.\nEXP2 gate variance: real-round batch unchanged, seeds 3..9 (7 new; seeds 0..2 exist), batch 8, 30 epochs, last.pt,\n gate vs original LOCO model. Report pass count of all 10 seeds. Nothing promoted.\nEXP3 oracle with equal density: oracle base batch + same 1760 LOCO images, human labels of all classes thinned at random\n to the per-class count of the hybrid pseudo-labels (one draw per seed), seeds 0..2. Compare AP per class with the\n stored arms hybrid and oracle_all, paired bootstrap thin vs hybrid per seed. All results reported.",
+ "exp2": [
+  {
+   "seed": 0,
+   "passed": true,
+   "failures": [],
+   "scores": {
+    "small_load_carrier": 0.40831625863117277,
+    "forklift": 0.22490174556999104,
+    "pallet": 0.6437325364326526,
+    "stillage": 0.4792640906558456,
+    "pallet_truck": 0.2507558310792829,
+    "iw_hub": 0.5489636559055382,
+    "robotic_arm": 0.5617249292702211
+   },
+   "prod": {
+    "small_load_carrier": 0.3845040471644847,
+    "forklift": 0.2620560726420764,
+    "pallet": 0.631743292896413,
+    "stillage": 0.49619813743847735,
+    "pallet_truck": 0.27795001638744393
+   },
+   "ci": {
+    "small_load_carrier": [
+     0.018622122099131312,
+     0.028933351240166005
+    ],
+    "forklift": [
+     -0.07755396809234721,
+     0.00999781412708405
+    ],
+    "pallet": [
+     0.008492554099798244,
+     0.013613485969910227
+    ],
+    "stillage": [
+     -0.0286725662572786,
+     -0.0060853365453300045
+    ],
+    "pallet_truck": [
+     -0.04356908245453088,
+     -0.009699540555704383
+    ]
+   }
+  },
+  {
+   "seed": 1,
+   "passed": false,
+   "failures": [
+    "stillage: candidate AP_50=0.470 vs production 0.496, 95% CI of the difference [-0.037, -0.015] entirely below -0.01 (demonstrably regresses this class)"
+   ],
+   "scores": {
+    "small_load_carrier": 0.4032883413696408,
+    "forklift": 0.21304223048106793,
+    "pallet": 0.6414309170169731,
+    "stillage": 0.47044563496254305,
+    "pallet_truck": 0.26075402826421495,
+    "iw_hub": 0.5495004477122437,
+    "robotic_arm": 0.5243366771857539
+   },
+   "prod": {
+    "small_load_carrier": 0.3845040471644847,
+    "forklift": 0.2620560726420764,
+    "pallet": 0.631743292896413,
+    "stillage": 0.49619813743847735,
+    "pallet_truck": 0.27795001638744393
+   },
+   "ci": {
+    "small_load_carrier": [
+     0.013072183889784388,
+     0.024197920918663303
+    ],
+    "forklift": [
+     -0.08492664310624534,
+     0.002015797083942299
+    ],
+    "pallet": [
+     0.0061019613288338164,
+     0.011301751141087479
+    ],
+    "stillage": [
+     -0.03732808886859919,
+     -0.014869971594954205
+    ],
+    "pallet_truck": [
+     -0.03531183937819335,
+     -0.0005568848241000042
+    ]
+   }
+  },
+  {
+   "seed": 2,
+   "passed": true,
+   "failures": [],
+   "scores": {
+    "small_load_carrier": 0.40994807484889845,
+    "forklift": 0.23629011402015312,
+    "pallet": 0.6437802562458121,
+    "stillage": 0.4811015717064157,
+    "pallet_truck": 0.25876585384099543,
+    "iw_hub": 0.5353728667629243,
+    "robotic_arm": 0.5198622189536996
+   },
+   "prod": {
+    "small_load_carrier": 0.3845040471644847,
+    "forklift": 0.2620560726420764,
+    "pallet": 0.631743292896413,
+    "stillage": 0.49619813743847735,
+    "pallet_truck": 0.27795001638744393
+   },
+   "ci": {
+    "small_load_carrier": [
+     0.020274077640077787,
+     0.0313663042501133
+    ],
+    "forklift": [
+     -0.06497034835983043,
+     0.01947060083400249
+    ],
+    "pallet": [
+     0.008396274688035827,
+     0.013860029130925914
+    ],
+    "stillage": [
+     -0.02583467032243525,
+     -0.004448739958934148
+    ],
+    "pallet_truck": [
+     -0.035857767933692615,
+     -0.0018749155078017503
+    ]
+   }
+  },
+  {
+   "seed": 3,
+   "passed": false,
+   "failures": [
+    "stillage: candidate AP_50=0.469 vs production 0.496, 95% CI of the difference [-0.039, -0.016] entirely below -0.01 (demonstrably regresses this class)",
+    "pallet_truck: candidate AP_50=0.249 vs production 0.278, 95% CI of the difference [-0.047, -0.013] entirely below -0.01 (demonstrably regresses this class)"
+   ],
+   "scores": {
+    "small_load_carrier": 0.4029391607823814,
+    "forklift": 0.25616643995631305,
+    "pallet": 0.643736301579973,
+    "stillage": 0.46908061551948804,
+    "pallet_truck": 0.24874677711503743,
+    "iw_hub": 0.5478462032062691,
+    "robotic_arm": 0.5048091627187985
+   },
+   "prod": {
+    "small_load_carrier": 0.3845040471644847,
+    "forklift": 0.2620560726420764,
+    "pallet": 0.631743292896413,
+    "stillage": 0.49619813743847735,
+    "pallet_truck": 0.27795001638744393
+   },
+   "ci": {
+    "small_load_carrier": [
+     0.013479359670881945,
+     0.023831088424534394
+    ],
+    "forklift": [
+     -0.04332119968194108,
+     0.0352940898584822
+    ],
+    "pallet": [
+     0.008259063369891458,
+     0.0136672195564933
+    ],
+    "stillage": [
+     -0.039049857650688295,
+     -0.015663006376348546
+    ],
+    "pallet_truck": [
+     -0.046696973697894974,
+     -0.012861545876745172
+    ]
+   }
+  },
+  {
+   "seed": 4,
+   "passed": false,
+   "failures": [
+    "forklift: candidate AP_50=0.203 vs production 0.262, 95% CI of the difference [-0.095, -0.018] entirely below -0.01 (demonstrably regresses this class)",
+    "stillage: candidate AP_50=0.470 vs production 0.496, 95% CI of the difference [-0.039, -0.015] entirely below -0.01 (demonstrably regresses this class)"
+   ],
+   "scores": {
+    "small_load_carrier": 0.4063122128804797,
+    "forklift": 0.20272502153257724,
+    "pallet": 0.6430043432815635,
+    "stillage": 0.4700396668422474,
+    "pallet_truck": 0.26761342529453186,
+    "iw_hub": 0.5591835647895835,
+    "robotic_arm": 0.43764178211444604
+   },
+   "prod": {
+    "small_load_carrier": 0.3845040471644847,
+    "forklift": 0.2620560726420764,
+    "pallet": 0.631743292896413,
+    "stillage": 0.49619813743847735,
+    "pallet_truck": 0.27795001638744393
+   },
+   "ci": {
+    "small_load_carrier": [
+     0.01583105271347014,
+     0.02771000283723544
+    ],
+    "forklift": [
+     -0.09513817049222213,
+     -0.0180068529325721
+    ],
+    "pallet": [
+     0.0076757877598291726,
+     0.012871227653358278
+    ],
+    "stillage": [
+     -0.03907393751603557,
+     -0.015176940759156925
+    ],
+    "pallet_truck": [
+     -0.025385268590924503,
+     0.005686784388060081
+    ]
+   }
+  },
+  {
+   "seed": 5,
+   "passed": false,
+   "failures": [
+    "stillage: candidate AP_50=0.460 vs production 0.496, 95% CI of the difference [-0.049, -0.025] entirely below -0.01 (demonstrably regresses this class)"
+   ],
+   "scores": {
+    "small_load_carrier": 0.40701999478732975,
+    "forklift": 0.2530300888062107,
+    "pallet": 0.6444036653629707,
+    "stillage": 0.4598112177061845,
+    "pallet_truck": 0.2589366431388876,
+    "iw_hub": 0.5103056098201805,
+    "robotic_arm": 0.5099924372447474
+   },
+   "prod": {
+    "small_load_carrier": 0.3845040471644847,
+    "forklift": 0.2620560726420764,
+    "pallet": 0.631743292896413,
+    "stillage": 0.49619813743847735,
+    "pallet_truck": 0.27795001638744393
+   },
+   "ci": {
+    "small_load_carrier": [
+     0.017447173499042512,
+     0.02812038018859977
+    ],
+    "forklift": [
+     -0.04948530944872866,
+     0.039061821174348275
+    ],
+    "pallet": [
+     0.009004416366245646,
+     0.014407507075029843
+    ],
+    "stillage": [
+     -0.048786120754825246,
+     -0.02531291802549201
+    ],
+    "pallet_truck": [
+     -0.03459355088331276,
+     -0.002039410885672103
+    ]
+   }
+  },
+  {
+   "seed": 6,
+   "passed": true,
+   "failures": [],
+   "scores": {
+    "small_load_carrier": 0.4050949699002675,
+    "forklift": 0.2640452058488555,
+    "pallet": 0.6417948885818562,
+    "stillage": 0.4771995039561479,
+    "pallet_truck": 0.2663303440461854,
+    "iw_hub": 0.5803493970887118,
+    "robotic_arm": 0.4517671240266463
+   },
+   "prod": {
+    "small_load_carrier": 0.3845040471644847,
+    "forklift": 0.2620560726420764,
+    "pallet": 0.631743292896413,
+    "stillage": 0.49619813743847735,
+    "pallet_truck": 0.27795001638744393
+   },
+   "ci": {
+    "small_load_carrier": [
+     0.01548704456898758,
+     0.025967374597470703
+    ],
+    "forklift": [
+     -0.033220909486109416,
+     0.04045089090089665
+    ],
+    "pallet": [
+     0.006527435309429991,
+     0.011572467538909103
+    ],
+    "stillage": [
+     -0.030250561905661,
+     -0.0082106560359404
+    ],
+    "pallet_truck": [
+     -0.028339432624636816,
+     0.007479873595550867
+    ]
+   }
+  },
+  {
+   "seed": 7,
+   "passed": false,
+   "failures": [
+    "stillage: candidate AP_50=0.471 vs production 0.496, 95% CI of the difference [-0.039, -0.014] entirely below -0.01 (demonstrably regresses this class)"
+   ],
+   "scores": {
+    "small_load_carrier": 0.4017364129416955,
+    "forklift": 0.23613150199584507,
+    "pallet": 0.642329305854041,
+    "stillage": 0.4706021177635023,
+    "pallet_truck": 0.2620607388232285,
+    "iw_hub": 0.5139746414232846,
+    "robotic_arm": 0.48239157100961577
+   },
+   "prod": {
+    "small_load_carrier": 0.3845040471644847,
+    "forklift": 0.2620560726420764,
+    "pallet": 0.631743292896413,
+    "stillage": 0.49619813743847735,
+    "pallet_truck": 0.27795001638744393
+   },
+   "ci": {
+    "small_load_carrier": [
+     0.011655595616851564,
+     0.02229885123550065
+    ],
+    "forklift": [
+     -0.06733968946302893,
+     0.022700229802274523
+    ],
+    "pallet": [
+     0.007138852508565788,
+     0.012335768809921207
+    ],
+    "stillage": [
+     -0.03866263080502692,
+     -0.01359819649655903
+    ],
+    "pallet_truck": [
+     -0.03347363624850588,
+     0.00046256009845127794
+    ]
+   }
+  },
+  {
+   "seed": 8,
+   "passed": false,
+   "failures": [
+    "pallet_truck: candidate AP_50=0.247 vs production 0.278, 95% CI of the difference [-0.048, -0.015] entirely below -0.01 (demonstrably regresses this class)"
+   ],
+   "scores": {
+    "small_load_carrier": 0.40742482027282306,
+    "forklift": 0.21354553469619958,
+    "pallet": 0.6437646139588977,
+    "stillage": 0.47990832539320677,
+    "pallet_truck": 0.24694318714302693,
+    "iw_hub": 0.5477377703947564,
+    "robotic_arm": 0.434590055828448
+   },
+   "prod": {
+    "small_load_carrier": 0.3845040471644847,
+    "forklift": 0.2620560726420764,
+    "pallet": 0.631743292896413,
+    "stillage": 0.49619813743847735,
+    "pallet_truck": 0.27795001638744393
+   },
+   "ci": {
+    "small_load_carrier": [
+     0.018054130404729574,
+     0.028287196259986134
+    ],
+    "forklift": [
+     -0.08922709298282175,
+     0.0013210679711157685
+    ],
+    "pallet": [
+     0.00840155736930268,
+     0.013687481269065882
+    ],
+    "stillage": [
+     -0.02809346647864017,
+     -0.004999704803745142
+    ],
+    "pallet_truck": [
+     -0.04759220297071647,
+     -0.014925141304507032
+    ]
+   }
+  },
+  {
+   "seed": 9,
+   "passed": false,
+   "failures": [
+    "forklift: candidate AP_50=0.196 vs production 0.262, 95% CI of the difference [-0.103, -0.020] entirely below -0.01 (demonstrably regresses this class)"
+   ],
+   "scores": {
+    "small_load_carrier": 0.40329249961497077,
+    "forklift": 0.19641625301504895,
+    "pallet": 0.6432216117231602,
+    "stillage": 0.4777868078521287,
+    "pallet_truck": 0.26166939659404687,
+    "iw_hub": 0.5280174197964544,
+    "robotic_arm": 0.4854148121958617
+   },
+   "prod": {
+    "small_load_carrier": 0.3845040471644847,
+    "forklift": 0.2620560726420764,
+    "pallet": 0.631743292896413,
+    "stillage": 0.49619813743847735,
+    "pallet_truck": 0.27795001638744393
+   },
+   "ci": {
+    "small_load_carrier": [
+     0.013477744453723331,
+     0.024345234571304355
+    ],
+    "forklift": [
+     -0.10286238705286425,
+     -0.020393933188068446
+    ],
+    "pallet": [
+     0.007846519793796084,
+     0.013069951596231944
+    ],
+    "stillage": [
+     -0.029170474018671323,
+     -0.007314988544952097
+    ],
+    "pallet_truck": [
+     -0.0332861557768008,
+     0.0016420056062528626
+    ]
+   }
+  }
+ ],
+ "exp3": []
+}
